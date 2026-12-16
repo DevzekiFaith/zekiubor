@@ -10,45 +10,56 @@ import { CORE_COMPETENCIES } from "@/lib/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const fadeUp = {
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
+  transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as const },
 };
 
 const strategicApproach = [
   {
     step: "01",
-    title: "Structured Diagnosis",
-    description:
-      "Every engagement begins with an objective review of commercial performance, financial drivers, decision bottlenecks, and organisational structure—separating root causes from operational symptoms.",
+    title: "Diagnose",
+    description: "Spot commercial, financial, and structural bottlenecks early.",
   },
   {
     step: "02",
-    title: "Strategic & Financial Alignment",
-    description:
-      "Priorities are tested against unit economics, capital requirements, and realistic execution capacity so strategic plans remain commercially sound.",
+    title: "Align",
+    description: "Connect strategic goals with unit economics and cash reality.",
   },
   {
     step: "03",
-    title: "Systems & Structure Design",
-    description:
-      "Reporting lines, role accountabilities, operating procedures, and performance indicators are redesigned so the organisation can execute consistently.",
+    title: "Structure",
+    description: "Clarify roles, reporting lines, and repeatable workflows.",
   },
   {
     step: "04",
-    title: "Implementation & Capability Transfer",
-    description:
-      "Advisory support extends into rollout governance and leadership capability building—working with Alisa Consulting and The Becoming Institute where workforce development is required.",
+    title: "Equip",
+    description: "Build team capability through Alisa Consulting & The Becoming Institute.",
   },
 ];
 
-const capabilityHighlights = [
-  "Business assessment, structural diagnosis, and strategic planning for growth-stage and established enterprises",
-  "Driver-based financial modelling, scenario planning, and commercial feasibility analysis",
-  "Organisational restructuring, role clarity, and accountability design",
-  "Business operating systems, workflow standardisation, and performance management frameworks",
-  "Leadership alignment, executive advisory, and institutional capacity development",
+const momentsInAction = [
+  {
+    src: "/images/tedx-speaking.jpg",
+    alt: "Zeki Ubor delivering a keynote talk on a red circular stage",
+    label: "Keynote Stage",
+  },
+  {
+    src: "/paradigm-shift.jpg",
+    alt: "Zeki Ubor speaking with a microphone in a community workshop",
+    label: "Community Impact",
+  },
+  {
+    src: "/hero-masterclass.jpg",
+    alt: "Zeki Ubor speaking at an executive masterclass podium",
+    label: "Public Speaking",
+  },
+  {
+    src: "/images/executive-strategy-session.jpg",
+    alt: "Leaders reviewing business strategy and financial charts together",
+    label: "Advisory Sessions",
+  },
 ];
 
 export default function AboutPage() {
@@ -57,139 +68,196 @@ export default function AboutPage() {
       <Header />
 
       <main id="main-content" style={{ flex: 1, paddingTop: "4.75rem" }}>
-        {/* ── PAGE HEADER ─────────────────────────────────────────────────── */}
+        {/* ── HERO ────────────────────────────────────────────────────────── */}
         <section
           aria-labelledby="about-heading"
           style={{
             background: "var(--bg-alt)",
             borderBottom: "1px solid var(--border)",
-            paddingTop: "clamp(3rem, 7vh, 5.5rem)",
-            paddingBottom: "clamp(3rem, 7vh, 5rem)",
+            paddingTop: "clamp(2.75rem, 6vh, 4.5rem)",
+            paddingBottom: "clamp(2.75rem, 6vh, 4.5rem)",
           }}
         >
           <div className="ed-wrap">
-            <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.85rem" }}>
-              About Zeki Ubor
-            </p>
-            <h1 id="about-heading" className="ed-h1" style={{ maxWidth: "22ch", marginBottom: "1.5rem" }}>
-              Strategy Grounded in Structure, Financial Discipline, and Execution.
-            </h1>
-            <p className="ed-body" style={{ maxWidth: "62ch", fontSize: "1.0625rem" }}>
-              Zeki Ubor is a Business Strategist, Organisational Transformation Consultant, and
-              Enterprise Development Professional. He advises business leaders on how to align
-              commercial strategy, financial intelligence, organisational structure, and people
-              systems for sustainable performance.
-            </p>
-          </div>
-        </section>
-
-        {/* ── PROFESSIONAL BACKGROUND & PORTRAIT ──────────────────────────── */}
-        <section
-          aria-labelledby="background-heading"
-          className="ed-section"
-          style={{ borderBottom: "1px solid var(--border)" }}
-        >
-          <div className="ed-wrap">
             <div className="ed-grid-2" style={{ alignItems: "center" }}>
-              <div
-                style={{
-                  border: "1px solid var(--border-strong)",
-                  padding: "0.75rem",
-                  background: "#FFFFFF",
-                  borderRadius: "2px",
-                  maxWidth: 480,
-                }}
-              >
-                <div style={{ position: "relative", aspectRatio: "4 / 5", width: "100%", overflow: "hidden" }}>
-                  <Image
-                    src="/user-about.jpg"
-                    alt="Zeki Ubor — Business Strategist and Organisational Transformation Consultant"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 480px"
-                    style={{ objectFit: "cover", objectPosition: "center top" }}
-                  />
-                </div>
-              </div>
-
-              <motion.div {...fadeUp} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-                <p className="ed-label" style={{ color: "var(--gold)" }}>
-                  Professional Background
+              <div>
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
+                  About Zeki Ubor
                 </p>
-                <h2 id="background-heading" className="ed-h2">
-                  From Structural Discipline to Enterprise Transformation
-                </h2>
-                <p className="ed-body">
-                  Trained in architectural thinking before moving into management strategy and
-                  enterprise development, Zeki Ubor approaches businesses as integrated systems.
-                  Just as a physical structure relies on sound foundations, load-bearing alignment,
-                  and disciplined engineering, an enterprise endures when its strategy, finances,
-                  people, and operating workflows reinforce one another.
-                </p>
-                <p className="ed-body">
-                  His advisory work focuses on helping founders, executives, and institutional teams
-                  identify where growth has outpaced internal structure—whether in strategic
-                  direction, financial modelling, governance, or day-to-day operational execution—and
-                  building practical frameworks to close those gaps.
-                </p>
-                <p className="ed-body">
-                  Zeki delivers consulting and transformation mandates through{" "}
+                <h1 id="about-heading" className="ed-h1" style={{ marginBottom: "1rem" }}>
+                  Connecting Strategy, People, and Real-World Execution.
+                </h1>
+                <p className="ed-body" style={{ marginBottom: "1.5rem", maxWidth: "52ch" }}>
+                  Business Strategist, Organisational Transformation Consultant, and Enterprise
+                  Development Professional leading advisory through{" "}
                   <Link
                     href="/alisa-consulting"
                     style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
                   >
                     Alisa Consulting
                   </Link>
-                  , while collaborating with{" "}
-                  <Link
-                    href="/alisa-consulting#becoming-institute"
-                    style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
-                  >
-                    The Becoming Institute
-                  </Link>{" "}
-                  on human development, professional learning, and institutional capacity building.
+                  .
                 </p>
-              </motion.div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                  <Link href="/contact" className="ed-btn ed-btn--fill">
+                    <span>Invite or Engage Zeki</span>
+                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                  </Link>
+                  <a
+                    href={SITE_CONFIG.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ed-btn ed-btn--gold"
+                  >
+                    <span>Connect on LinkedIn</span>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  border: "1px solid var(--border-strong)",
+                  padding: "0.65rem",
+                  background: "#FFFFFF",
+                  borderRadius: "3px",
+                  maxWidth: 420,
+                  justifySelf: "center",
+                  width: "100%",
+                }}
+              >
+                <div style={{ position: "relative", aspectRatio: "4 / 5", width: "100%" }}>
+                  <Image
+                    src="/user-about.jpg"
+                    alt="Portrait of Zeki Ubor"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, 420px"
+                    style={{ objectFit: "cover", objectPosition: "center top" }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ── CONSULTING PHILOSOPHY ───────────────────────────────────────── */}
+        {/* ── VISUAL GALLERY: COMMUNITY, PUBLIC SPEAKING & STAGE ──────────── */}
         <section
-          aria-labelledby="philosophy-heading"
+          aria-labelledby="about-gallery-heading"
+          className="ed-section"
+          style={{ borderBottom: "1px solid var(--border)" }}
+        >
+          <div className="ed-wrap">
+            <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
+              In the Room &amp; On Stage
+            </p>
+            <h2 id="about-gallery-heading" className="ed-h2" style={{ marginBottom: "2rem" }}>
+              Speaking, Community &amp; Leadership Work
+            </h2>
+
+            <div className="ed-grid-4">
+              {momentsInAction.map((item) => (
+                <motion.figure
+                  key={item.src}
+                  {...fadeUp}
+                  whileHover={{ y: -4 }}
+                  style={{
+                    border: "1px solid var(--border)",
+                    borderRadius: "3px",
+                    overflow: "hidden",
+                    background: "var(--bg-alt)",
+                    margin: 0,
+                  }}
+                >
+                  <div style={{ position: "relative", aspectRatio: "4 / 3", width: "100%" }}>
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
+                      style={{ objectFit: "cover", objectPosition: "center 20%" }}
+                    />
+                  </div>
+                  <figcaption
+                    style={{
+                      padding: "0.85rem 1rem",
+                      fontWeight: 600,
+                      fontSize: "0.9rem",
+                      color: "var(--navy)",
+                    }}
+                  >
+                    {item.label}
+                  </figcaption>
+                </motion.figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── CONCISE STORY & PHILOSOPHY ──────────────────────────────────── */}
+        <section
+          aria-labelledby="background-heading"
           className="ed-section"
           style={{ borderBottom: "1px solid var(--border)", background: "var(--bg-alt)" }}
         >
           <div className="ed-wrap">
-            <div className="ed-grid-2" style={{ alignItems: "start" }}>
-              <div>
-                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
-                  Consulting Philosophy
+            <div className="ed-grid-2" style={{ alignItems: "center" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                <p className="ed-label" style={{ color: "var(--gold)" }}>
+                  Background &amp; Philosophy
                 </p>
-                <h2 id="philosophy-heading" className="ed-h2" style={{ marginBottom: "1.25rem" }}>
-                  Practical Clarity Over Abstract Theory
+                <h2 id="background-heading" className="ed-h2">
+                  From Structural Thinking to Enterprise Growth
                 </h2>
                 <p className="ed-body">
-                  Effective consulting does not end with a presentation deck. It equips leadership
-                  with a clear understanding of business trade-offs, a coherent operating model, and
-                  systems that teams can run after the engagement concludes.
+                  Trained in architectural thinking before moving into business strategy and
+                  enterprise development, Zeki views organisations as living systems. When strategy,
+                  numbers, and people align, growth stops feeling chaotic.
                 </p>
+                <ul
+                  style={{
+                    listStyle: "none",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.6rem",
+                    marginTop: "0.25rem",
+                  }}
+                >
+                  {[
+                    "Practical clarity over abstract theory",
+                    "Commercial advisory delivered via Alisa Consulting",
+                    "People & leadership learning partnered with The Becoming Institute",
+                  ].map((point) => (
+                    <li
+                      key={point}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.6rem",
+                        fontSize: "0.95rem",
+                        color: "var(--text)",
+                        fontWeight: 500,
+                      }}
+                    >
+                      <HiCheck aria-hidden="true" style={{ color: "var(--gold)", flexShrink: 0 }} />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="ed-card" style={{ borderLeft: "4px solid var(--navy)" }}>
                 <p
                   style={{
                     fontFamily: "var(--font-display)",
-                    fontSize: "1.55rem",
+                    fontSize: "clamp(1.35rem, 2vw, 1.7rem)",
                     fontWeight: 600,
                     lineHeight: 1.35,
                     color: "var(--text)",
-                    marginBottom: "1rem",
+                    marginBottom: "0.85rem",
                   }}
                 >
-                  &ldquo;Sustainable performance is rarely achieved by pushing people harder inside a
-                  broken system. It comes from aligning strategy, structure, financial intelligence,
-                  and capability.&rdquo;
+                  &ldquo;Sustainable performance comes from aligning strategy, financial discipline,
+                  organisational structure, and human capability.&rdquo;
                 </p>
                 <p className="ed-label" style={{ color: "var(--gold)" }}>
                   Zeki Ubor
@@ -199,132 +267,64 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ── STRATEGIC APPROACH ──────────────────────────────────────────── */}
+        {/* ── STRATEGIC APPROACH & COMPETENCIES ───────────────────────────── */}
         <section
           aria-labelledby="approach-heading"
           className="ed-section"
           style={{ borderBottom: "1px solid var(--border)" }}
         >
           <div className="ed-wrap">
-            <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
+            <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
               Strategic Approach
             </p>
-            <h2 id="approach-heading" className="ed-h2" style={{ marginBottom: "2.5rem" }}>
-              How Engagements Move from Diagnosis to Implementation
+            <h2 id="approach-heading" className="ed-h2" style={{ marginBottom: "2rem" }}>
+              Four Steps From Diagnosis to Results
             </h2>
 
-            <div className="ed-grid-4">
+            <div className="ed-grid-4" style={{ marginBottom: "3.5rem" }}>
               {strategicApproach.map((item) => (
                 <article key={item.step} className="ed-card">
                   <div
                     style={{
                       fontFamily: "var(--font-display)",
-                      fontSize: "1.75rem",
+                      fontSize: "1.65rem",
                       fontWeight: 700,
                       color: "var(--gold)",
-                      marginBottom: "0.85rem",
+                      marginBottom: "0.5rem",
                     }}
                   >
                     {item.step}
                   </div>
-                  <h3 className="ed-h3" style={{ fontSize: "1.3rem", marginBottom: "0.75rem" }}>
+                  <h3 className="ed-h3" style={{ fontSize: "1.25rem", marginBottom: "0.45rem" }}>
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: "0.9375rem", color: "var(--text-muted)", lineHeight: 1.65 }}>
+                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.55 }}>
                     {item.description}
                   </p>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* ── AREAS OF EXPERTISE & CAPABILITY PROFILE ─────────────────────── */}
-        <section
-          aria-labelledby="capability-heading"
-          className="ed-section"
-          style={{ borderBottom: "1px solid var(--border)", background: "var(--bg-alt)" }}
-        >
-          <div className="ed-wrap">
-            <div className="ed-grid-2" style={{ alignItems: "start" }}>
-              <div>
-                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
-                  Demonstrable Capabilities
-                </p>
-                <h2 id="capability-heading" className="ed-h2" style={{ marginBottom: "1.25rem" }}>
-                  Core Focus &amp; Practical Experience
-                </h2>
-                <p className="ed-body" style={{ marginBottom: "1.75rem" }}>
-                  Across advisory mandates, executive workshops, and institutional engagements,
-                  Zeki&apos;s work concentrates on five interconnected capabilities that strengthen
-                  commercial resilience and execution quality.
-                </p>
-                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.9rem" }}>
-                  {capabilityHighlights.map((item) => (
-                    <li
-                      key={item}
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: "0.75rem",
-                        fontSize: "0.95rem",
-                        color: "var(--text-muted)",
-                        lineHeight: 1.6,
-                      }}
-                    >
-                      <span
-                        style={{
-                          marginTop: "0.25rem",
-                          width: 18,
-                          height: 18,
-                          borderRadius: "2px",
-                          background: "var(--navy)",
-                          color: "#FFFFFF",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <HiCheck aria-hidden="true" style={{ width: 12, height: 12 }} />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                {CORE_COMPETENCIES.map((comp) => (
-                  <div key={comp.number} className="ed-card" style={{ padding: "1.35rem 1.5rem" }}>
-                    <div
-                      style={{
-                        fontSize: "0.75rem",
-                        fontWeight: 700,
-                        color: "var(--gold)",
-                        letterSpacing: "0.12em",
-                        marginBottom: "0.35rem",
-                      }}
-                    >
-                      COMPETENCY {comp.number}
-                    </div>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.35rem",
-                        fontWeight: 600,
-                        color: "var(--text)",
-                        marginBottom: "0.4rem",
-                      }}
-                    >
-                      {comp.title}
-                    </h3>
-                    <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
-                      {comp.summary}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="ed-grid-2" style={{ gap: "1.25rem" }}>
+              {CORE_COMPETENCIES.map((comp) => (
+                <div key={comp.number} className="ed-surface-alt" style={{ padding: "1.25rem 1.5rem" }}>
+                  <span className="ed-label" style={{ color: "var(--gold)" }}>
+                    {comp.number} &middot; Core Competency
+                  </span>
+                  <h3
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      fontSize: "1.3rem",
+                      fontWeight: 600,
+                      marginTop: "0.25rem",
+                      marginBottom: "0.35rem",
+                    }}
+                  >
+                    {comp.title}
+                  </h3>
+                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>{comp.summary}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -332,18 +332,14 @@ export default function AboutPage() {
         {/* ── CTA ─────────────────────────────────────────────────────────── */}
         <section aria-labelledby="about-cta-heading" className="ed-section">
           <div className="ed-wrap">
-            <div className="ed-panel-accent" style={{ padding: "clamp(2rem, 5vw, 3.5rem)" }}>
+            <div className="ed-panel-accent" style={{ padding: "clamp(1.75rem, 4vw, 3rem)" }}>
               <div className="ed-grid-2" style={{ alignItems: "center" }}>
                 <div>
-                  <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.65rem" }}>
-                    Engagement Pathways
-                  </p>
-                  <h2 id="about-cta-heading" className="ed-h2" style={{ marginBottom: "0.85rem" }}>
+                  <h2 id="about-cta-heading" className="ed-h2" style={{ marginBottom: "0.5rem" }}>
                     Work With Zeki Ubor &amp; Alisa Consulting
                   </h2>
                   <p className="ed-body">
-                    Explore our four structured practice areas or initiate a direct consultation
-                    regarding your organisation&apos;s strategic priorities.
+                    Reach out for strategic advisory, transformation projects, or speaking.
                   </p>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
@@ -354,14 +350,6 @@ export default function AboutPage() {
                   <Link href="/alisa-consulting" className="ed-btn">
                     <span>Explore Alisa Consulting</span>
                   </Link>
-                  <a
-                    href={SITE_CONFIG.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ed-btn ed-btn--gold"
-                  >
-                    <span>Connect on LinkedIn</span>
-                  </a>
                 </div>
               </div>
             </div>

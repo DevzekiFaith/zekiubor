@@ -7,7 +7,7 @@ import { HiArrowRight } from "react-icons/hi";
 import { FaLinkedinIn } from "react-icons/fa";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { CORE_COMPETENCIES, ALISA_DIVISIONS, INSIGHT_ARTICLES } from "@/lib/content";
+import { CORE_COMPETENCIES, INSIGHT_ARTICLES } from "@/lib/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const fadeUp = {
@@ -17,32 +17,38 @@ const fadeUp = {
   transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as const },
 };
 
-const learningShowcase = [
+const stageAndCommunityGallery = [
   {
-    src: "/images/team-learning-workshop.jpg",
-    alt: "Leadership team collaborating around a strategy table during a workshop",
-    title: "Collaborative Team Alignment",
-    caption: "Structuring roles, workflows, and shared accountability.",
+    src: "/images/tedx-speaking.jpg",
+    alt: "Zeki Ubor speaking on a TEDx-style red-circle keynote stage",
+    tag: "TEDx & Keynote Stage",
+    title: "Big Ideas, Practical Strategy",
+  },
+  {
+    src: "/paradigm-shift.jpg",
+    alt: "Zeki Ubor speaking with a microphone to a community audience in a workshop room",
+    tag: "Community Engagement",
+    title: "In the Community",
   },
   {
     src: "/hero-masterclass.jpg",
-    alt: "Zeki Ubor facilitating an executive strategy and leadership session",
-    title: "Executive & Leadership Sessions",
-    caption: "Practical insight for founders and senior teams.",
+    alt: "Zeki Ubor public speaking at a leadership masterclass podium",
+    tag: "Public Speaking",
+    title: "Executive Masterclasses",
   },
   {
-    src: "/images/executive-strategy-session.jpg",
-    alt: "Business leaders reviewing financial models and strategic plans together",
-    title: "Strategy & Financial Clarity",
-    caption: "Turning data into confident growth decisions.",
+    src: "/images/team-learning-workshop.jpg",
+    alt: "Diverse leadership team collaborating around a strategy boardroom table",
+    tag: "Team Learning",
+    title: "Collaborative Workshops",
   },
 ];
 
 const conciseCompetencies: Record<string, string> = {
-  "01": "Diagnosing structural gaps and guiding businesses through focused transformation.",
-  "02": "Turning ambition into clear strategic plans and measurable priorities.",
-  "03": "Building practical financial models and commercial growth frameworks.",
-  "04": "Designing reporting structures and operating systems that scale reliably.",
+  "01": "Turn structural bottlenecks into clear growth momentum.",
+  "02": "Convert vision into practical plans and measurable priorities.",
+  "03": "Ground expansion in clear financial models and unit economics.",
+  "04": "Build structures and operating systems teams can run smoothly.",
 };
 
 export default function Home() {
@@ -53,37 +59,37 @@ export default function Home() {
       <Header />
 
       <main id="main-content" style={{ flex: 1, paddingTop: "4.75rem" }}>
-        {/* ── 1. WELCOMING EXECUTIVE HERO ─────────────────────────────────── */}
+        {/* ── 1. LIVELY, WELCOMING HERO ───────────────────────────────────── */}
         <section
           aria-labelledby="hero-heading"
           style={{
             background: "linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%)",
             borderBottom: "1px solid var(--border)",
-            paddingTop: "clamp(2.5rem, 6vh, 4.5rem)",
-            paddingBottom: "clamp(2.75rem, 6vh, 4.75rem)",
+            paddingTop: "clamp(2.5rem, 6vh, 4.25rem)",
+            paddingBottom: "clamp(2.75rem, 6vh, 4.5rem)",
           }}
         >
           <div className="ed-wrap">
-            <div className="ed-grid-2" style={{ alignItems: "center" }}>
+            <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.35fr] gap-8 lg:gap-12 items-center">
               <div>
-                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "1rem" }}>
-                  Zeki Ubor &middot; Strategy &amp; Transformation
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.9rem" }}>
+                  Zeki Ubor &middot; Strategist &amp; Speaker
                 </p>
 
-                <h1 id="hero-heading" className="ed-h1" style={{ marginBottom: "1.25rem" }}>
-                  Helping Businesses, People, and Systems Grow Together.
+                <h1 id="hero-heading" className="ed-h1" style={{ marginBottom: "1.1rem" }}>
+                  Helping Businesses, People, and Systems Thrive Together.
                 </h1>
 
                 <p
                   className="ed-body"
                   style={{
-                    fontSize: "clamp(1rem, 1.2vw, 1.125rem)",
-                    marginBottom: "1.75rem",
-                    maxWidth: "48ch",
+                    fontSize: "1.0625rem",
+                    marginBottom: "1.65rem",
+                    maxWidth: "44ch",
                   }}
                 >
-                  Business Strategist and Organisational Transformation Consultant partnering with
-                  leaders through{" "}
+                  Business Strategist &amp; Organisational Transformation Consultant advising leaders
+                  through{" "}
                   <Link
                     href="/alisa-consulting"
                     style={{
@@ -100,7 +106,7 @@ export default function Home() {
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
                   <Link href="/contact" className="ed-btn ed-btn--fill">
-                    <span>Discuss a Business Challenge</span>
+                    <span>Discuss a Challenge</span>
                     <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
                   </Link>
                   <Link href="/alisa-consulting" className="ed-btn">
@@ -118,73 +124,63 @@ export default function Home() {
                 </div>
               </div>
 
-              <div style={{ display: "flex", justifyContent: "center" }}>
+              {/* Right: Large Feature TEDx Keynote Stage Image */}
+              <motion.div
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.25 }}
+                style={{
+                  position: "relative",
+                  aspectRatio: "16 / 10",
+                  width: "100%",
+                  borderRadius: "4px",
+                  overflow: "hidden",
+                  border: "1px solid var(--border-strong)",
+                  boxShadow: "0 24px 48px -18px rgba(15, 23, 42, 0.25)",
+                }}
+              >
+                <Image
+                  src="/images/tedx-speaking.jpg"
+                  alt="Zeki Ubor speaking on stage at a TEDx-style keynote event"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  style={{ objectFit: "cover", objectPosition: "center 18%" }}
+                />
                 <div
                   style={{
-                    width: "100%",
-                    maxWidth: 420,
-                    background: "#FFFFFF",
-                    border: "1px solid var(--border-strong)",
-                    padding: "0.65rem",
-                    borderRadius: "2px",
-                    boxShadow: "0 18px 40px -18px rgba(15, 23, 42, 0.14)",
+                    position: "absolute",
+                    inset: 0,
+                    background:
+                      "linear-gradient(to top, rgba(15,23,42,0.75) 0%, transparent 45%)",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "space-between",
+                    padding: "1.25rem 1.5rem",
                   }}
                 >
-                  <div
+                  <span style={{ color: "#FFFFFF", fontWeight: 600, fontSize: "0.95rem" }}>
+                    Keynote &amp; Stage Speaking
+                  </span>
+                  <span
                     style={{
-                      position: "relative",
-                      aspectRatio: "4 / 5",
-                      width: "100%",
-                      overflow: "hidden",
-                      background: "var(--bg-dark)",
+                      color: "var(--gold-light)",
+                      fontSize: "0.75rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
                     }}
                   >
-                    <Image
-                      src="/user-about.jpg"
-                      alt="Zeki Ubor — Business Strategist and Organisational Transformation Consultant"
-                      fill
-                      priority
-                      sizes="(max-width: 768px) 100vw, 420px"
-                      style={{ objectFit: "cover", objectPosition: "center top" }}
-                    />
-                  </div>
-                  <div
-                    style={{
-                      padding: "0.85rem 0.5rem 0.35rem",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "baseline",
-                      gap: "1rem",
-                    }}
-                  >
-                    <div>
-                      <div
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "1.2rem",
-                          fontWeight: 600,
-                          color: "var(--text)",
-                        }}
-                      >
-                        Zeki Ubor
-                      </div>
-                      <div style={{ fontSize: "0.8125rem", color: "var(--text-muted)" }}>
-                        Principal Strategist, Alisa Consulting
-                      </div>
-                    </div>
-                    <span className="ed-label" style={{ color: "var(--gold)" }}>
-                      Lagos &middot; Global
-                    </span>
-                  </div>
+                    Lagos &middot; Global
+                  </span>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── 2. TEAM LEARNING & COLLABORATION IN PRACTICE ────────────────── */}
+        {/* ── 2. IN ACTION: STAGE, COMMUNITY & TEAM LEARNING ──────────────── */}
         <section
-          aria-labelledby="learning-showcase-heading"
+          aria-labelledby="gallery-heading"
           className="ed-section"
           style={{ borderBottom: "1px solid var(--border)", background: "#FFFFFF" }}
         >
@@ -196,60 +192,70 @@ export default function Home() {
                 alignItems: "flex-end",
                 flexWrap: "wrap",
                 gap: "1rem",
-                marginBottom: "2.25rem",
+                marginBottom: "2rem",
               }}
             >
               <div>
-                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
-                  Working Together
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.45rem" }}>
+                  In Action
                 </p>
-                <h2 id="learning-showcase-heading" className="ed-h2">
-                  Strategy Built With Your Team, Not Just For Them
+                <h2 id="gallery-heading" className="ed-h2">
+                  On Stage, in the Community &amp; With Teams
                 </h2>
               </div>
               <Link href="/about" className="ed-btn">
-                <span>About Zeki Ubor</span>
+                <span>Meet Zeki Ubor</span>
                 <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
               </Link>
             </div>
 
-            <div className="ed-grid-3">
-              {learningShowcase.map((item) => (
+            <div className="ed-grid-4">
+              {stageAndCommunityGallery.map((item) => (
                 <motion.figure
                   key={item.src}
                   {...fadeUp}
+                  whileHover={{ y: -4 }}
                   style={{
                     border: "1px solid var(--border)",
                     background: "var(--bg-alt)",
-                    borderRadius: "2px",
+                    borderRadius: "3px",
                     overflow: "hidden",
                     margin: 0,
                   }}
                 >
-                  <div style={{ position: "relative", aspectRatio: "16 / 10", width: "100%" }}>
+                  <div style={{ position: "relative", aspectRatio: "4 / 3", width: "100%" }}>
                     <Image
                       src={item.src}
                       alt={item.alt}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
-                      style={{ objectFit: "cover", objectPosition: "center 25%" }}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
+                      style={{ objectFit: "cover", objectPosition: "center 20%" }}
                     />
                   </div>
-                  <figcaption style={{ padding: "1.15rem 1.25rem" }}>
+                  <figcaption style={{ padding: "1rem 1.1rem" }}>
+                    <span
+                      style={{
+                        display: "block",
+                        fontSize: "0.6875rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.1em",
+                        textTransform: "uppercase",
+                        color: "var(--gold)",
+                        marginBottom: "0.25rem",
+                      }}
+                    >
+                      {item.tag}
+                    </span>
                     <h3
                       style={{
                         fontFamily: "var(--font-display)",
-                        fontSize: "1.3rem",
+                        fontSize: "1.2rem",
                         fontWeight: 600,
                         color: "var(--text)",
-                        marginBottom: "0.3rem",
                       }}
                     >
                       {item.title}
                     </h3>
-                    <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5 }}>
-                      {item.caption}
-                    </p>
                   </figcaption>
                 </motion.figure>
               ))}
@@ -257,7 +263,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 3. CORE AREAS OF EXPERTISE (CONCISE 4-PILLAR VIEW) ──────────── */}
+        {/* ── 3. CORE EXPERTISE (SHORT & SCANNABLE) ───────────────────────── */}
         <section
           aria-labelledby="competencies-heading"
           className="ed-section"
@@ -271,19 +277,19 @@ export default function Home() {
                 alignItems: "flex-end",
                 flexWrap: "wrap",
                 gap: "1rem",
-                marginBottom: "2.25rem",
+                marginBottom: "2rem",
               }}
             >
               <div>
-                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
-                  Core Expertise
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.45rem" }}>
+                  Expertise
                 </p>
                 <h2 id="competencies-heading" className="ed-h2">
-                  Where We Create Practical Value
+                  How We Help Organisations Grow
                 </h2>
               </div>
               <Link href="/expertise" className="ed-btn">
-                <span>Explore Full Expertise</span>
+                <span>View All Pillars</span>
                 <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
               </Link>
             </div>
@@ -295,10 +301,10 @@ export default function Home() {
                     style={{
                       display: "block",
                       fontFamily: "var(--font-display)",
-                      fontSize: "1.4rem",
+                      fontSize: "1.35rem",
                       fontWeight: 700,
                       color: "var(--gold)",
-                      marginBottom: "0.65rem",
+                      marginBottom: "0.5rem",
                     }}
                   >
                     {item.number}
@@ -306,16 +312,16 @@ export default function Home() {
                   <h3
                     style={{
                       fontFamily: "var(--font-display)",
-                      fontSize: "1.3rem",
+                      fontSize: "1.25rem",
                       fontWeight: 600,
                       lineHeight: 1.2,
                       color: "var(--text)",
-                      marginBottom: "0.6rem",
+                      marginBottom: "0.5rem",
                     }}
                   >
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.55 }}>
+                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5 }}>
                     {conciseCompetencies[item.number] ?? item.summary}
                   </p>
                 </motion.article>
@@ -324,109 +330,65 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 4. ALISA CONSULTING & CAPACITY PARTNER ──────────────────────── */}
+        {/* ── 4. COMPACT CONSULTING PRACTICE BRIDGE ───────────────────────── */}
         <section
           aria-labelledby="alisa-intro-heading"
-          className="ed-section"
-          style={{ borderBottom: "1px solid var(--border)", background: "#FFFFFF" }}
+          style={{
+            borderBottom: "1px solid var(--border)",
+            background: "#FFFFFF",
+            paddingTop: "clamp(2.5rem, 5vh, 3.5rem)",
+            paddingBottom: "clamp(2.5rem, 5vh, 3.5rem)",
+          }}
         >
           <div className="ed-wrap">
-            <div className="ed-surface-navy" style={{ padding: "clamp(2rem, 5vw, 3.5rem)" }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-end",
-                  flexWrap: "wrap",
-                  gap: "1.5rem",
-                  marginBottom: "2.25rem",
-                }}
-              >
-                <div>
-                  <p
-                    className="ed-label"
-                    style={{ color: "var(--gold-light)", marginBottom: "0.6rem" }}
-                  >
-                    Our Consulting Practice
-                  </p>
-                  <h2
-                    id="alisa-intro-heading"
-                    className="ed-h2"
-                    style={{ color: "#FFFFFF", marginBottom: "0.6rem" }}
-                  >
-                    Alisa Consulting
-                  </h2>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "clamp(1.25rem, 2vw, 1.65rem)",
-                      fontStyle: "italic",
-                      color: "var(--gold-light)",
-                      maxWidth: "42ch",
-                    }}
-                  >
-                    &ldquo;{SITE_CONFIG.consultingPractice.tagline}&rdquo;
-                  </p>
-                </div>
-
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-                  <Link href="/alisa-consulting" className="ed-btn ed-btn--light">
-                    <span>Explore Alisa Consulting</span>
-                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
-                  </Link>
-                  <Link href="/contact" className="ed-btn ed-btn--ghost-light">
-                    <span>Request Advisory</span>
-                  </Link>
-                </div>
+            <div
+              className="ed-surface-navy"
+              style={{
+                padding: "clamp(1.75rem, 4vw, 2.75rem)",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: "1.5rem",
+              }}
+            >
+              <div style={{ maxWidth: "60ch" }}>
+                <p
+                  className="ed-label"
+                  style={{ color: "var(--gold-light)", marginBottom: "0.45rem" }}
+                >
+                  Consulting Practice
+                </p>
+                <h2
+                  id="alisa-intro-heading"
+                  className="ed-h2"
+                  style={{ color: "#FFFFFF", marginBottom: "0.5rem" }}
+                >
+                  Alisa Consulting
+                </h2>
+                <p
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "clamp(1.15rem, 1.8vw, 1.45rem)",
+                    fontStyle: "italic",
+                    color: "var(--gold-light)",
+                    marginBottom: "0.55rem",
+                  }}
+                >
+                  &ldquo;{SITE_CONFIG.consultingPractice.tagline}&rdquo;
+                </p>
+                <p style={{ fontSize: "0.9rem", color: "#CBD5E1", lineHeight: 1.55 }}>
+                  Capacity-building programmes delivered alongside{" "}
+                  <strong style={{ color: "#FFFFFF" }}>The Becoming Institute</strong>.
+                </p>
               </div>
 
-              <div className="ed-grid-3" style={{ marginBottom: "1.75rem" }}>
-                {ALISA_DIVISIONS.map((div) => (
-                  <div
-                    key={div.id}
-                    style={{
-                      border: "1px solid rgba(255, 255, 255, 0.16)",
-                      background: "rgba(255, 255, 255, 0.04)",
-                      padding: "1.35rem",
-                      borderRadius: "2px",
-                    }}
-                  >
-                    <span
-                      style={{
-                        display: "block",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        color: "var(--gold-light)",
-                        marginBottom: "0.4rem",
-                      }}
-                    >
-                      {div.number}
-                    </span>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.35rem",
-                        fontWeight: 600,
-                        color: "#FFFFFF",
-                        marginBottom: "0.45rem",
-                      }}
-                    >
-                      {div.title}
-                    </h3>
-                    <p style={{ fontSize: "0.875rem", color: "#CBD5E1", lineHeight: 1.55 }}>
-                      {div.outcome}
-                    </p>
-                  </div>
-                ))}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <Link href="/alisa-consulting" className="ed-btn ed-btn--light">
+                  <span>Explore Alisa Consulting</span>
+                  <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                </Link>
               </div>
-
-              <p style={{ fontSize: "0.9rem", color: "#CBD5E1" }}>
-                Capacity-building and leadership learning programmes are supported with{" "}
-                <strong style={{ color: "#FFFFFF" }}>The Becoming Institute</strong> as our
-                human-development partner.
-              </p>
             </div>
           </div>
         </section>
@@ -445,19 +407,19 @@ export default function Home() {
                 alignItems: "flex-end",
                 flexWrap: "wrap",
                 gap: "1rem",
-                marginBottom: "2.25rem",
+                marginBottom: "2rem",
               }}
             >
               <div>
-                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.45rem" }}>
                   Insights
                 </p>
                 <h2 id="insights-heading" className="ed-h2">
-                  Selected Thought Leadership
+                  Latest Articles &amp; Notes
                 </h2>
               </div>
               <Link href="/insights" className="ed-btn">
-                <span>All Articles</span>
+                <span>Read All Insights</span>
                 <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
               </Link>
             </div>
@@ -471,33 +433,23 @@ export default function Home() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: "1rem",
+                    gap: "0.9rem",
                   }}
                 >
                   <div>
-                    <div
+                    <span
                       style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        gap: "0.5rem",
-                        marginBottom: "0.75rem",
+                        display: "block",
+                        fontSize: "0.75rem",
+                        fontWeight: 600,
+                        color: "var(--gold)",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em",
+                        marginBottom: "0.6rem",
                       }}
                     >
-                      <span
-                        style={{
-                          fontSize: "0.75rem",
-                          fontWeight: 600,
-                          color: "var(--gold)",
-                          textTransform: "uppercase",
-                          letterSpacing: "0.06em",
-                        }}
-                      >
-                        {article.category}
-                      </span>
-                      <span style={{ fontSize: "0.75rem", color: "var(--text-subtle)" }}>
-                        {article.readTime}
-                      </span>
-                    </div>
+                      {article.category} &middot; {article.readTime}
+                    </span>
                     <h3
                       style={{
                         fontFamily: "var(--font-display)",
@@ -505,7 +457,7 @@ export default function Home() {
                         fontWeight: 600,
                         lineHeight: 1.25,
                         color: "var(--text)",
-                        marginBottom: "0.65rem",
+                        marginBottom: "0.5rem",
                       }}
                     >
                       <Link
@@ -515,9 +467,6 @@ export default function Home() {
                         {article.title}
                       </Link>
                     </h3>
-                    <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.55 }}>
-                      {article.excerpt}
-                    </p>
                   </div>
 
                   <Link
@@ -543,35 +492,34 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 6. WELCOMING ENGAGEMENT CTA ─────────────────────────────────── */}
+        {/* ── 6. INVITING ENGAGEMENT CTA ──────────────────────────────────── */}
         <section
           aria-labelledby="home-cta-heading"
           className="ed-section"
           style={{ background: "#FFFFFF" }}
         >
           <div className="ed-wrap">
-            <div className="ed-panel-accent" style={{ padding: "clamp(2rem, 5vw, 3.25rem)" }}>
+            <div className="ed-panel-accent" style={{ padding: "clamp(1.75rem, 4vw, 3rem)" }}>
               <div className="ed-grid-2" style={{ alignItems: "center" }}>
                 <div>
-                  <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
-                    Start a Conversation
+                  <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.45rem" }}>
+                    Let&apos;s Talk
                   </p>
-                  <h2 id="home-cta-heading" className="ed-h2" style={{ marginBottom: "0.75rem" }}>
-                    Ready to Build a Stronger Organisation?
+                  <h2 id="home-cta-heading" className="ed-h2" style={{ marginBottom: "0.5rem" }}>
+                    Ready to Build Something Stronger?
                   </h2>
                   <p className="ed-body">
-                    Reach out to discuss strategy, team alignment, or organisational capacity
-                    building.
+                    Book a consultation, invite Zeki to speak, or engage Alisa Consulting.
                   </p>
                 </div>
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
                   <Link href="/contact" className="ed-btn ed-btn--fill">
-                    <span>Request Strategic Advisory</span>
+                    <span>Request Advisory</span>
                     <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
                   </Link>
                   <Link href="/contact?topic=transformation" className="ed-btn">
-                    <span>Discuss Organisational Transformation</span>
+                    <span>Discuss Transformation</span>
                   </Link>
                 </div>
               </div>

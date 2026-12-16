@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { HiArrowRight, HiCheck } from "react-icons/hi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -13,69 +14,89 @@ export default function AlisaConsultingPage() {
       <Header />
 
       <main id="main-content" style={{ flex: 1, paddingTop: "4.75rem" }}>
-        {/* ── HERO: DISTINCT COMMERCIAL PRACTICE IDENTITY ─────────────────── */}
+        {/* ── VISUAL HERO ─────────────────────────────────────────────────── */}
         <section
           aria-labelledby="alisa-hero-heading"
           style={{
             background: "var(--bg-dark)",
             color: "#FFFFFF",
-            paddingTop: "clamp(3.5rem, 8vh, 6rem)",
-            paddingBottom: "clamp(3.5rem, 8vh, 6rem)",
+            paddingTop: "clamp(3rem, 7vh, 5rem)",
+            paddingBottom: "clamp(3rem, 7vh, 5rem)",
           }}
         >
           <div className="ed-wrap">
-            <p
-              className="ed-label"
-              style={{ color: "var(--gold-light)", marginBottom: "1rem" }}
-            >
-              Management Consulting &amp; Transformation Practice
-            </p>
-            <h1
-              id="alisa-hero-heading"
-              className="ed-h1"
-              style={{ color: "#FFFFFF", maxWidth: "18ch", marginBottom: "1.5rem" }}
-            >
-              Alisa Consulting
-            </h1>
-            <p
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(1.45rem, 2.6vw, 2.15rem)",
-                fontStyle: "italic",
-                color: "var(--gold-light)",
-                maxWidth: "36ch",
-                lineHeight: 1.3,
-                marginBottom: "1.5rem",
-              }}
-            >
-              &ldquo;{SITE_CONFIG.consultingPractice.tagline}&rdquo;
-            </p>
-            <p
-              style={{
-                fontSize: "1.0625rem",
-                color: "#CBD5E1",
-                maxWidth: "62ch",
-                lineHeight: 1.7,
-                marginBottom: "2.25rem",
-              }}
-            >
-              Alisa Consulting is the commercial consulting practice led by Zeki Ubor. We partner
-              with founders, boards, executive teams, and growing institutions to diagnose
-              operational bottlenecks, strengthen financial visibility, align organisational
-              structures, and build workforce capability.
-            </p>
+            <div className="ed-grid-2" style={{ alignItems: "center" }}>
+              <div>
+                <p
+                  className="ed-label"
+                  style={{ color: "var(--gold-light)", marginBottom: "0.85rem" }}
+                >
+                  Consulting &amp; Transformation Practice
+                </p>
+                <h1
+                  id="alisa-hero-heading"
+                  className="ed-h1"
+                  style={{ color: "#FFFFFF", marginBottom: "1rem" }}
+                >
+                  Alisa Consulting
+                </h1>
+                <p
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "clamp(1.35rem, 2.2vw, 1.85rem)",
+                    fontStyle: "italic",
+                    color: "var(--gold-light)",
+                    lineHeight: 1.3,
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  &ldquo;{SITE_CONFIG.consultingPractice.tagline}&rdquo;
+                </p>
+                <p
+                  style={{
+                    fontSize: "1rem",
+                    color: "#CBD5E1",
+                    maxWidth: "48ch",
+                    lineHeight: 1.65,
+                    marginBottom: "1.75rem",
+                  }}
+                >
+                  Led by Zeki Ubor, Alisa Consulting partners with leadership teams on strategy,
+                  organisational alignment, and capacity building.
+                </p>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
-              <Link
-                href="/contact?support=Alisa%20Consulting%20Engagement"
-                className="ed-btn ed-btn--light"
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
+                  <Link
+                    href="/contact?support=Alisa%20Consulting%20Engagement"
+                    className="ed-btn ed-btn--light"
+                  >
+                    <span>Engage Alisa Consulting</span>
+                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                  </Link>
+                  <Link href="/expertise" className="ed-btn ed-btn--ghost-light">
+                    <span>View Methodology</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  position: "relative",
+                  aspectRatio: "16 / 10",
+                  borderRadius: "3px",
+                  overflow: "hidden",
+                  border: "1px solid rgba(255,255,255,0.2)",
+                }}
               >
-                <span>Engage Alisa Consulting</span>
-                <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
-              </Link>
-              <Link href="/expertise" className="ed-btn ed-btn--ghost-light">
-                <span>Review Technical Methodology</span>
-              </Link>
+                <Image
+                  src="/images/team-learning-workshop.jpg"
+                  alt="Alisa Consulting strategy workshop with business leaders"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -87,17 +108,13 @@ export default function AlisaConsultingPage() {
           style={{ borderBottom: "1px solid var(--border)" }}
         >
           <div className="ed-wrap">
-            <div style={{ marginBottom: "3rem" }}>
-              <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
+            <div style={{ marginBottom: "2.25rem" }}>
+              <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
                 Service Architecture
               </p>
-              <h2 id="divisions-heading" className="ed-h2" style={{ marginBottom: "0.85rem" }}>
+              <h2 id="divisions-heading" className="ed-h2">
                 Three Principal Service Divisions
               </h2>
-              <p className="ed-body" style={{ maxWidth: "60ch" }}>
-                Each division addresses a distinct layer of enterprise performance—from strategic
-                direction and financial modelling to operating systems and people capability.
-              </p>
             </div>
 
             <div className="ed-grid-3">
@@ -110,64 +127,37 @@ export default function AlisaConsultingPage() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: "1.5rem",
+                    gap: "1.25rem",
                   }}
                 >
                   <div>
                     <span
                       className="ed-label"
-                      style={{ color: "var(--gold)", display: "block", marginBottom: "0.6rem" }}
+                      style={{ color: "var(--gold)", display: "block", marginBottom: "0.45rem" }}
                     >
                       {division.number}
                     </span>
-                    <h3 className="ed-h3" style={{ fontSize: "1.65rem", marginBottom: "0.85rem" }}>
+                    <h3 className="ed-h3" style={{ fontSize: "1.55rem", marginBottom: "0.6rem" }}>
                       {division.title}
                     </h3>
-                    <p className="ed-body" style={{ marginBottom: "1.5rem" }}>
+                    <p style={{ fontSize: "0.9375rem", color: "var(--text-muted)", marginBottom: "1.25rem" }}>
                       {division.summary}
                     </p>
 
-                    <h4
-                      className="ed-label"
-                      style={{ color: "var(--navy)", marginBottom: "0.85rem" }}
-                    >
-                      Core Capabilities
-                    </h4>
-                    <ul
-                      style={{
-                        listStyle: "none",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "0.65rem",
-                      }}
-                    >
+                    <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.55rem" }}>
                       {division.services.map((service) => (
                         <li
                           key={service}
                           style={{
                             display: "flex",
                             alignItems: "center",
-                            gap: "0.65rem",
-                            fontSize: "0.95rem",
+                            gap: "0.6rem",
+                            fontSize: "0.9375rem",
                             color: "var(--text)",
                             fontWeight: 500,
                           }}
                         >
-                          <span
-                            style={{
-                              width: 18,
-                              height: 18,
-                              borderRadius: "2px",
-                              background: "var(--navy)",
-                              color: "#FFFFFF",
-                              display: "inline-flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              flexShrink: 0,
-                            }}
-                          >
-                            <HiCheck aria-hidden="true" style={{ width: 12, height: 12 }} />
-                          </span>
+                          <HiCheck aria-hidden="true" style={{ color: "var(--gold)", flexShrink: 0 }} />
                           <span>{service}</span>
                         </li>
                       ))}
@@ -178,13 +168,10 @@ export default function AlisaConsultingPage() {
                     style={{
                       background: "var(--bg-alt)",
                       borderLeft: "3px solid var(--gold-accent)",
-                      padding: "1rem 1.15rem",
+                      padding: "0.9rem 1.05rem",
                     }}
                   >
-                    <span className="ed-label" style={{ display: "block", marginBottom: "0.3rem" }}>
-                      Target Outcome
-                    </span>
-                    <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.55 }}>
+                    <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.5 }}>
                       {division.outcome}
                     </p>
                   </div>
@@ -194,7 +181,7 @@ export default function AlisaConsultingPage() {
           </div>
         </section>
 
-        {/* ── BRAND RELATIONSHIP & THE BECOMING INSTITUTE ─────────────────── */}
+        {/* ── COMMUNITY & CAPACITY PARTNER (THE BECOMING INSTITUTE) ───────── */}
         <section
           id="becoming-institute"
           aria-labelledby="ecosystem-heading"
@@ -206,57 +193,100 @@ export default function AlisaConsultingPage() {
           }}
         >
           <div className="ed-wrap">
-            <div style={{ marginBottom: "2.5rem" }}>
-              <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
-                Brand &amp; Partner Architecture
-              </p>
-              <h2 id="ecosystem-heading" className="ed-h2" style={{ marginBottom: "0.85rem" }}>
-                Distinct Roles Across Advisory and Capacity Building
-              </h2>
-              <p className="ed-body" style={{ maxWidth: "62ch" }}>
-                Our platform maintains clear boundaries between personal advisory authority,
-                commercial consulting delivery, and human-development partnership.
-              </p>
+            <div className="ed-grid-2" style={{ alignItems: "center", marginBottom: "2.5rem" }}>
+              <div>
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.5rem" }}>
+                  Capacity-Development Partner
+                </p>
+                <h2 id="ecosystem-heading" className="ed-h2" style={{ marginBottom: "0.85rem" }}>
+                  Growing People Alongside Systems
+                </h2>
+                <p className="ed-body" style={{ marginBottom: "1rem" }}>
+                  <strong>Zeki Ubor</strong> provides strategic advisory authority;{" "}
+                  <strong>Alisa Consulting</strong> delivers business strategy and organisational
+                  alignment; and <strong>The Becoming Institute</strong> partners on human
+                  development, workforce learning, and community capacity building.
+                </p>
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: "1rem",
+                }}
+              >
+                <div
+                  style={{
+                    position: "relative",
+                    aspectRatio: "4 / 3",
+                    borderRadius: "3px",
+                    overflow: "hidden",
+                    border: "1px solid var(--border-strong)",
+                  }}
+                >
+                  <Image
+                    src="/paradigm-shift.jpg"
+                    alt="Zeki Ubor engaging participants in a community capacity workshop"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 280px"
+                    style={{ objectFit: "cover", objectPosition: "center 20%" }}
+                  />
+                </div>
+                <div
+                  style={{
+                    position: "relative",
+                    aspectRatio: "4 / 3",
+                    borderRadius: "3px",
+                    overflow: "hidden",
+                    border: "1px solid var(--border-strong)",
+                  }}
+                >
+                  <Image
+                    src="/images/executive-strategy-session.jpg"
+                    alt="Executive team reviewing business frameworks together"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 280px"
+                    style={{ objectFit: "cover" }}
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="ed-grid-3">
               <div className="ed-card">
-                <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
+                <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.35rem" }}>
                   Personal Platform
                 </span>
-                <h3 className="ed-h3" style={{ marginBottom: "0.75rem" }}>
+                <h3 className="ed-h3" style={{ marginBottom: "0.45rem" }}>
                   Zeki Ubor
                 </h3>
-                <p className="ed-body">
-                  Personal professional identity, strategic expertise, executive thought leadership,
-                  and advisory authority across business transformation and enterprise development.
+                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
+                  Thought leadership, executive speaking, and strategic advisory authority.
                 </p>
               </div>
 
               <div className="ed-card" style={{ borderColor: "var(--navy)" }}>
-                <span className="ed-label" style={{ color: "var(--navy)", display: "block", marginBottom: "0.5rem" }}>
+                <span className="ed-label" style={{ color: "var(--navy)", display: "block", marginBottom: "0.35rem" }}>
                   Consulting Practice
                 </span>
-                <h3 className="ed-h3" style={{ marginBottom: "0.75rem" }}>
+                <h3 className="ed-h3" style={{ marginBottom: "0.45rem" }}>
                   Alisa Consulting
                 </h3>
-                <p className="ed-body">
-                  The dedicated consulting firm delivering business strategy, financial modelling,
-                  organisational alignment, operating systems design, and institutional advisory.
+                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
+                  Strategy, financial modelling, organisational design, and systems delivery.
                 </p>
               </div>
 
               <div className="ed-card">
-                <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
-                  Capacity-Development Partner
+                <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.35rem" }}>
+                  Learning Partner
                 </span>
-                <h3 className="ed-h3" style={{ marginBottom: "0.75rem" }}>
+                <h3 className="ed-h3" style={{ marginBottom: "0.45rem" }}>
                   The Becoming Institute
                 </h3>
-                <p className="ed-body">
-                  A strategic human-development, professional learning, and institutional
-                  capacity-development partner supporting leadership readiness and workforce growth
-                  alongside Alisa Consulting.
+                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
+                  Human development, professional training, and institutional capacity building.
                 </p>
               </div>
             </div>
@@ -266,18 +296,14 @@ export default function AlisaConsultingPage() {
         {/* ── DIRECT ENGAGEMENT CTA ───────────────────────────────────────── */}
         <section aria-labelledby="alisa-cta-heading" className="ed-section">
           <div className="ed-wrap">
-            <div className="ed-panel-accent" style={{ padding: "clamp(2rem, 5vw, 4rem)" }}>
+            <div className="ed-panel-accent" style={{ padding: "clamp(1.75rem, 4vw, 3rem)" }}>
               <div className="ed-grid-2" style={{ alignItems: "center" }}>
                 <div>
-                  <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
-                    Engage Alisa Consulting
-                  </p>
-                  <h2 id="alisa-cta-heading" className="ed-h2" style={{ marginBottom: "1rem" }}>
-                    Partner With Us to Strengthen Strategy, Structure, and Performance
+                  <h2 id="alisa-cta-heading" className="ed-h2" style={{ marginBottom: "0.5rem" }}>
+                    Ready to Engage Alisa Consulting?
                   </h2>
                   <p className="ed-body">
-                    Submit a brief outline of your organisation&apos;s goals or operational
-                    challenges to schedule an initial diagnostic conversation.
+                    Share a brief outline of your challenge to schedule an introductory call.
                   </p>
                 </div>
 

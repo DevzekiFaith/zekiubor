@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { HiArrowRight, HiCheckCircle, HiMail } from "react-icons/hi";
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import Header from "@/components/Header/Header";
@@ -144,16 +145,38 @@ export default function ContactPage() {
           }}
         >
           <div className="ed-wrap">
-            <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.85rem" }}>
-              Consultation &amp; Advisory Desk
-            </p>
-            <h1 id="contact-heading" className="ed-h1" style={{ maxWidth: "20ch", marginBottom: "1.25rem" }}>
-              Discuss a Business Challenge.
-            </h1>
-            <p className="ed-body" style={{ maxWidth: "60ch", fontSize: "1.0625rem" }}>
-              Submit a short consultation brief for Zeki Ubor and Alisa Consulting, or use the direct
-              email, LinkedIn, and WhatsApp channels below.
-            </p>
+            <div className="ed-grid-2" style={{ alignItems: "center" }}>
+              <div>
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
+                  Consultation &amp; Advisory Desk
+                </p>
+                <h1 id="contact-heading" className="ed-h1" style={{ marginBottom: "1rem" }}>
+                  Let&apos;s Discuss Your Next Move.
+                </h1>
+                <p className="ed-body" style={{ maxWidth: "48ch" }}>
+                  Submit a quick consultation brief for Zeki Ubor and Alisa Consulting, or reach
+                  out via email, LinkedIn, or WhatsApp.
+                </p>
+              </div>
+              <div
+                style={{
+                  position: "relative",
+                  aspectRatio: "16 / 10",
+                  borderRadius: "3px",
+                  overflow: "hidden",
+                  border: "1px solid var(--border-strong)",
+                }}
+              >
+                <Image
+                  src="/images/tedx-speaking.jpg"
+                  alt="Zeki Ubor speaking on stage"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 540px"
+                  style={{ objectFit: "cover", objectPosition: "center 20%" }}
+                />
+              </div>
+            </div>
           </div>
         </section>
 

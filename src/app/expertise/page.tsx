@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { HiArrowRight, HiCheck } from "react-icons/hi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -12,57 +13,85 @@ export default function ExpertisePage() {
       <Header />
 
       <main id="main-content" style={{ flex: 1, paddingTop: "4.75rem" }}>
-        {/* ── HERO ────────────────────────────────────────────────────────── */}
+        {/* ── VISUAL HERO ─────────────────────────────────────────────────── */}
         <section
           aria-labelledby="expertise-heading"
           style={{
             background: "var(--bg-alt)",
             borderBottom: "1px solid var(--border)",
-            paddingTop: "clamp(3rem, 7vh, 5.5rem)",
-            paddingBottom: "clamp(3rem, 7vh, 5rem)",
+            paddingTop: "clamp(2.75rem, 6vh, 4.5rem)",
+            paddingBottom: "clamp(2.75rem, 6vh, 4.5rem)",
           }}
         >
           <div className="ed-wrap">
-            <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.85rem" }}>
-              Core Areas of Expertise
-            </p>
-            <h1 id="expertise-heading" className="ed-h1" style={{ maxWidth: "22ch", marginBottom: "1.5rem" }}>
-              Structured Solutions for Complex Business Challenges.
-            </h1>
-            <p className="ed-body" style={{ maxWidth: "64ch", fontSize: "1.0625rem", marginBottom: "2rem" }}>
-              Every advisory engagement is organised around four interdependent practice areas
-              delivered through{" "}
-              <Link
-                href="/alisa-consulting"
-                style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
-              >
-                Alisa Consulting
-              </Link>
-              . Each area addresses a specific structural problem with defined deliverables and
-              measurable organisational value.
-            </p>
+            <div className="ed-grid-2" style={{ alignItems: "center" }}>
+              <div>
+                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
+                  Core Areas of Expertise
+                </p>
+                <h1 id="expertise-heading" className="ed-h1" style={{ marginBottom: "1rem" }}>
+                  Practical Strategy, Structure &amp; Execution.
+                </h1>
+                <p className="ed-body" style={{ marginBottom: "1.5rem", maxWidth: "52ch" }}>
+                  Four focused advisory pillars delivered through{" "}
+                  <Link
+                    href="/alisa-consulting"
+                    style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
+                  >
+                    Alisa Consulting
+                  </Link>
+                  —clear problems, practical interventions, measurable value.
+                </p>
 
-            {/* Quick Anchor Navigation */}
-            <nav aria-label="Expertise sections" style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}>
-              {EXPERTISE_AREAS.map((area) => (
-                <a
-                  key={area.id}
-                  href={`#${area.id}`}
-                  className="ed-btn"
-                  style={{ padding: "0.55rem 1rem", fontSize: "0.75rem", background: "#FFFFFF" }}
+                <nav
+                  aria-label="Expertise sections"
+                  style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem" }}
                 >
-                  <span>
-                    {area.number}. {area.shortTitle}
-                  </span>
-                </a>
-              ))}
-            </nav>
+                  {EXPERTISE_AREAS.map((area) => (
+                    <a
+                      key={area.id}
+                      href={`#${area.id}`}
+                      className="ed-btn"
+                      style={{
+                        padding: "0.5rem 0.9rem",
+                        fontSize: "0.75rem",
+                        background: "#FFFFFF",
+                      }}
+                    >
+                      <span>
+                        {area.number}. {area.shortTitle}
+                      </span>
+                    </a>
+                  ))}
+                </nav>
+              </div>
+
+              <div
+                style={{
+                  position: "relative",
+                  aspectRatio: "16 / 10",
+                  borderRadius: "3px",
+                  overflow: "hidden",
+                  border: "1px solid var(--border-strong)",
+                  boxShadow: "0 18px 36px -18px rgba(15, 23, 42, 0.18)",
+                }}
+              >
+                <Image
+                  src="/hero-masterclass.jpg"
+                  alt="Zeki Ubor speaking on business strategy and leadership at a masterclass"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  style={{ objectFit: "cover", objectPosition: "center 20%" }}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ── FOUR PRACTICE AREAS ─────────────────────────────────────────── */}
+        {/* ── FOUR PRACTICE AREAS (CRISP & SCANNABLE) ─────────────────────── */}
         <section aria-label="Detailed expertise areas" className="ed-section">
-          <div className="ed-wrap" style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
+          <div className="ed-wrap" style={{ display: "flex", flexDirection: "column", gap: "2.25rem" }}>
             {EXPERTISE_AREAS.map((area) => (
               <article
                 key={area.id}
@@ -70,17 +99,16 @@ export default function ExpertisePage() {
                 style={{
                   border: "1px solid var(--border-strong)",
                   background: "#FFFFFF",
-                  borderRadius: "2px",
+                  borderRadius: "3px",
                   overflow: "hidden",
                   scrollMarginTop: "6rem",
                 }}
               >
-                {/* Header Band */}
                 <div
                   style={{
                     background: "var(--bg-dark)",
                     color: "#FFFFFF",
-                    padding: "clamp(1.5rem, 3vw, 2.5rem)",
+                    padding: "clamp(1.25rem, 2.5vw, 2rem)",
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
@@ -97,15 +125,15 @@ export default function ExpertisePage() {
                         letterSpacing: "0.14em",
                         textTransform: "uppercase",
                         color: "var(--gold-light)",
-                        marginBottom: "0.4rem",
+                        marginBottom: "0.3rem",
                       }}
                     >
-                      Practice Area {area.number}
+                      Pillar {area.number}
                     </span>
                     <h2
                       style={{
                         fontFamily: "var(--font-display)",
-                        fontSize: "clamp(1.65rem, 2.8vw, 2.35rem)",
+                        fontSize: "clamp(1.5rem, 2.4vw, 2.1rem)",
                         fontWeight: 600,
                         color: "#FFFFFF",
                         lineHeight: 1.15,
@@ -118,84 +146,51 @@ export default function ExpertisePage() {
                   <Link
                     href={`/contact?challenge=${encodeURIComponent(area.title)}`}
                     className="ed-btn ed-btn--light"
-                    style={{ fontSize: "0.75rem", padding: "0.65rem 1.15rem" }}
+                    style={{ fontSize: "0.75rem", padding: "0.6rem 1.05rem" }}
                   >
                     <span>Discuss This Area</span>
                     <HiArrowRight aria-hidden="true" style={{ width: 13, height: 13 }} />
                   </Link>
                 </div>
 
-                {/* 4-Part Breakdown */}
                 <div
                   className="ed-grid-2"
                   style={{
-                    padding: "clamp(1.5rem, 3.5vw, 2.75rem)",
-                    gap: "2rem 3rem",
+                    padding: "clamp(1.35rem, 3vw, 2.25rem)",
+                    gap: "1.5rem 2.5rem",
                   }}
                 >
                   <div>
-                    <h3
-                      className="ed-label"
-                      style={{ color: "var(--navy)", marginBottom: "0.65rem" }}
-                    >
-                      1. The Business Problem
+                    <h3 className="ed-label" style={{ color: "var(--navy)", marginBottom: "0.45rem" }}>
+                      Business Problem
                     </h3>
                     <p className="ed-body">{area.businessProblem}</p>
                   </div>
 
                   <div>
-                    <h3
-                      className="ed-label"
-                      style={{ color: "var(--navy)", marginBottom: "0.65rem" }}
-                    >
-                      2. The Strategic Intervention
+                    <h3 className="ed-label" style={{ color: "var(--navy)", marginBottom: "0.45rem" }}>
+                      Strategic Intervention
                     </h3>
                     <p className="ed-body">{area.strategicIntervention}</p>
                   </div>
 
                   <div>
-                    <h3
-                      className="ed-label"
-                      style={{ color: "var(--navy)", marginBottom: "0.75rem" }}
-                    >
-                      3. Expected Deliverables
+                    <h3 className="ed-label" style={{ color: "var(--navy)", marginBottom: "0.6rem" }}>
+                      Deliverables
                     </h3>
-                    <ul
-                      style={{
-                        listStyle: "none",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "0.65rem",
-                      }}
-                    >
+                    <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                       {area.expectedDeliverables.map((deliv) => (
                         <li
                           key={deliv}
                           style={{
                             display: "flex",
-                            alignItems: "flex-start",
-                            gap: "0.65rem",
+                            alignItems: "center",
+                            gap: "0.6rem",
                             fontSize: "0.9375rem",
                             color: "var(--text-muted)",
-                            lineHeight: 1.55,
                           }}
                         >
-                          <span
-                            style={{
-                              marginTop: "0.2rem",
-                              width: 17,
-                              height: 17,
-                              borderRadius: "2px",
-                              background: "rgba(176, 132, 37, 0.14)",
-                              color: "var(--gold)",
-                              display: "inline-flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              flexShrink: 0,
-                            }}
-                          >
-                            <HiCheck aria-hidden="true" style={{ width: 12, height: 12 }} />
-                          </span>
+                          <HiCheck aria-hidden="true" style={{ color: "var(--gold)", flexShrink: 0 }} />
                           <span>{deliv}</span>
                         </li>
                       ))}
@@ -206,16 +201,13 @@ export default function ExpertisePage() {
                     style={{
                       background: "var(--bg-alt)",
                       borderLeft: "3px solid var(--gold-accent)",
-                      padding: "1.35rem 1.5rem",
+                      padding: "1.15rem 1.35rem",
                     }}
                   >
-                    <h3
-                      className="ed-label"
-                      style={{ color: "var(--gold)", marginBottom: "0.65rem" }}
-                    >
-                      4. Organisational Value
+                    <h3 className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.45rem" }}>
+                      Organisational Value
                     </h3>
-                    <p style={{ fontSize: "0.95rem", color: "var(--text)", lineHeight: 1.7 }}>
+                    <p style={{ fontSize: "0.95rem", color: "var(--text)", lineHeight: 1.6 }}>
                       {area.organisationalValue}
                     </p>
                   </div>
@@ -225,25 +217,21 @@ export default function ExpertisePage() {
           </div>
         </section>
 
-        {/* ── ENGAGEMENT CTA ──────────────────────────────────────────────── */}
+        {/* ── CTA ─────────────────────────────────────────────────────────── */}
         <section
           aria-labelledby="expertise-cta-heading"
           className="ed-section"
           style={{ borderTop: "1px solid var(--border)", background: "var(--bg-alt)" }}
         >
           <div className="ed-wrap">
-            <div className="ed-panel-accent" style={{ padding: "clamp(2rem, 5vw, 3.5rem)" }}>
+            <div className="ed-panel-accent" style={{ padding: "clamp(1.75rem, 4vw, 3rem)" }}>
               <div className="ed-grid-2" style={{ alignItems: "center" }}>
                 <div>
-                  <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.65rem" }}>
-                    Alisa Consulting Delivery
-                  </p>
-                  <h2 id="expertise-cta-heading" className="ed-h2" style={{ marginBottom: "0.85rem" }}>
-                    Ready to Address Structural Gaps in Your Business?
+                  <h2 id="expertise-cta-heading" className="ed-h2" style={{ marginBottom: "0.5rem" }}>
+                    Ready to Solve a Structural Challenge?
                   </h2>
                   <p className="ed-body">
-                    Engage Zeki Ubor and the Alisa Consulting team for a focused assessment and
-                    tailored advisory engagement.
+                    Connect with Zeki Ubor and Alisa Consulting to plan your next step.
                   </p>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>

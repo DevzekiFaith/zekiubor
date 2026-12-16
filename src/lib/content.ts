@@ -80,17 +80,17 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     title: "Enterprise Strategy and Transformation",
     shortTitle: "Enterprise Strategy",
     businessProblem:
-      "Growing businesses and established institutions frequently reach an inflection point where revenue ambition outpaces strategic clarity. Leadership teams face competing priorities, fragmented market positioning, margin compression, and stalled transformation initiatives that fail to translate into operational change.",
+      "Ambition outpaces strategic clarity—leaving leadership with competing priorities, margin pressure, and stalled change efforts.",
     strategicIntervention:
-      "Conduct a structured diagnostic across market positioning, revenue streams, competitive advantage, and governance. Establish clear strategic choices, sequence transformation priorities, and build an actionable execution roadmap with defined ownership and review cadences.",
+      "Diagnose commercial positioning and governance gaps, set clear strategic choices, and build a phased execution roadmap.",
     expectedDeliverables: [
-      "Enterprise diagnostic assessment identifying structural gaps and priority risks",
-      "Multi-year strategic plan with clear market, product, and resource choices",
-      "Transformation roadmap with phased milestones, owners, and governance KPIs",
-      "Executive alignment briefing for founders, boards, and senior leadership",
+      "Enterprise diagnostic assessment",
+      "Multi-year strategic & resource plan",
+      "Phased transformation roadmap & KPIs",
+      "Executive and board alignment briefing",
     ],
     organisationalValue:
-      "Decision-makers gain a unified strategic direction, eliminate dispersed effort across low-return initiatives, and execute change programmes with measurable accountability.",
+      "Unified direction, focused capital allocation, and measurable transformation accountability.",
   },
   {
     id: "financial-modelling-business-development",
@@ -98,17 +98,17 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     title: "Financial Modelling and Business Development",
     shortTitle: "Financial Modelling",
     businessProblem:
-      "Many commercial decisions—expansion, pricing adjustments, capital raising, or new product launches—are made without dynamic financial visibility. Weak cash-flow forecasting, unclear unit economics, and disconnected commercial plans expose enterprises to liquidity strain and misallocated capital.",
+      "Major pricing, hiring, and expansion choices are made without dynamic cash-flow visibility or clear unit economics.",
     strategicIntervention:
-      "Develop integrated financial models linking operational drivers to revenue, cost structure, working capital, and cash flow. Pair financial intelligence with structured business development planning to evaluate commercial feasibility before capital is committed.",
+      "Build driver-based financial models linking daily operations to margin, working capital, and commercial growth plans.",
     expectedDeliverables: [
-      "Driver-based 3-to-5-year financial model (P&L, balance sheet, and cash flow)",
-      "Scenario and sensitivity analysis for pricing, cost, and expansion decisions",
-      "Unit economics and margin diagnostic across core lines of business",
-      "Commercial growth and business development plan aligned with capital capacity",
+      "Driver-based 3–5 year financial model",
+      "Scenario & sensitivity testing",
+      "Unit economics & margin review",
+      "Commercial growth & expansion plan",
     ],
     organisationalValue:
-      "Leadership gains decision-grade visibility over profitability, cash runway, and expansion trade-offs, strengthening credibility with boards, lenders, and institutional partners.",
+      "Decision-grade visibility over profitability, cash runway, and investor-ready expansion.",
   },
   {
     id: "organisational-strategy-alignment",
@@ -116,17 +116,17 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     title: "Organisational Strategy and Alignment",
     shortTitle: "Organisational Alignment",
     businessProblem:
-      "As enterprises expand, informal coordination breaks down. Ambiguous reporting lines, overlapping responsibilities, slow approval chains, and misalignment between leadership intent and frontline execution reduce accountability and create organisational friction.",
+      "As teams grow, unclear reporting lines, overlapping roles, and slow approvals create friction and bottleneck decisions.",
     strategicIntervention:
-      "Redesign the organisational architecture around core value-creation workflows. Clarify role mandates, span of control, decision-making authority, and cross-functional interfaces so structure directly reinforces strategy.",
+      "Redesign reporting structures, role charters, and decision rights around how the business creates value.",
     expectedDeliverables: [
-      "Organisational structure review and target operating org chart",
-      "Role charters, accountability matrices (RACI), and decision-rights framework",
-      "Executive and departmental alignment framework linking strategy to team mandates",
-      "Transition and communication plan for structural restructuring",
+      "Target organisational structure & chart",
+      "Role mandates & accountability matrix (RACI)",
+      "Clear decision-rights & escalation rules",
+      "Restructuring transition plan",
     ],
     organisationalValue:
-      "Organisations reduce internal friction, accelerate decision-making, eliminate duplicated effort, and establish clear accountability at every management tier.",
+      "Faster decisions, zero duplicated effort, and clear accountability at every tier.",
   },
   {
     id: "operating-systems-performance-improvement",
@@ -134,17 +134,17 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     title: "Operating Systems and Performance Improvement",
     shortTitle: "Operating Systems",
     businessProblem:
-      "Without documented processes, operational standards, and reliable performance tracking, businesses depend heavily on individual heroics. Quality varies, handoffs fail, leadership lacks real-time visibility, and operational costs scale faster than output.",
+      "Without documented workflows and performance tracking, delivery quality depends on constant founder intervention.",
     strategicIntervention:
-      "Map and streamline critical business processes, codify standard operating procedures, and institute structured performance management cadences that connect daily operational metrics to enterprise objectives.",
+      "Streamline core processes, codify operating standards, and establish practical KPI review cadences.",
     expectedDeliverables: [
-      "Core workflow mapping and bottleneck elimination blueprint",
-      "Standardised business operating manual and core process documentation",
-      "Departmental KPI scorecards and structured performance review cadence",
-      "Operational efficiency action plan targeting cycle time, quality, and cost control",
+      "Core workflow map & bottleneck fix",
+      "Practical business operating manual",
+      "Team KPI scorecards & review rhythm",
+      "Cost & cycle-time efficiency plan",
     ],
     organisationalValue:
-      "The business becomes repeatable, measurable, and resilient—capable of scaling operations consistently without sacrificing service quality or executive bandwidth.",
+      "Repeatable, measurable operations that scale consistently without burning out leadership.",
   },
 ];
 
