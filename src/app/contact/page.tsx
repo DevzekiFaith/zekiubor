@@ -1,395 +1,491 @@
-'use client';
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { HiArrowRight, HiCheckCircle } from 'react-icons/hi';
-import { FaCalendarAlt, FaWhatsapp } from 'react-icons/fa';
-import Header from '@/components/Header/Header';
-import Footer from '@/components/Footer/Footer';
-import TiltCard from '@/components/TiltCard/TiltCard';
-import { Toaster, toast } from 'react-hot-toast';
-import { openBookingModal } from '@/components/BookingModal/BookingModal';
+"use client";
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
-};
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { HiArrowRight, HiCheckCircle, HiMail } from "react-icons/hi";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
+import { Toaster, toast } from "react-hot-toast";
+import { SITE_CONFIG } from "@/lib/site-config";
 
-export default function Contact() {
+const challengeOptions = [
+  "Enterprise Strategy & Growth Planning",
+  "Organisational Structure & Alignment",
+  "Financial Modelling & Commercial Feasibility",
+  "Operating Systems & Performance Improvement",
+  "Workforce & Institutional Capacity Building",
+  "Executive Advisory & Turnaround Support",
+];
+
+const supportOptions = [
+  "Business Assessment & Diagnosis",
+  "Strategic Advisory Retainer",
+  "Organisational Transformation Engagement (Alisa Consulting)",
+  "Financial Model & Business Development Package",
+  "Leadership & Workforce Capacity Building",
+  "Executive Briefing / Speaking",
+];
+
+export default function ContactPage() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: 'Pillar 01 — The Becoming Institute',
-    message: '',
+    name: "",
+    organisation: "",
+    email: "",
+    challengeNature: challengeOptions[0],
+    supportType: supportOptions[0],
+    projectDescription: "",
+    website: "", // honeypot field for spam protection
   });
+  const [formStartedAt] = useState(() => Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const challengeParam = params.get("challenge");
+    const supportParam = params.get("support");
+    const topicParam = params.get("topic");
+
+    if (challengeParam) {
+      setFormData((prev) => ({ ...prev, challengeNature: challengeParam }));
+    } else if (topicParam === "transformation") {
+      setFormData((prev) => ({
+        ...prev,
+        challengeNature: "Organisational Structure & Alignment",
+      }));
+    }
+
+    if (supportParam) {
+      const matched = supportOptions.find((opt) =>
+        opt.toLowerCase().includes(supportParam.toLowerCase())
+      );
+      if (matched) {
+        setFormData((prev) => ({ ...prev, supportType: matched }));
+      }
+    }
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      return toast.error('Please complete all required fields.');
+
+    if (
+      !formData.name.trim() ||
+      !formData.organisation.trim() ||
+      !formData.email.trim() ||
+      !formData.projectDescription.trim()
+    ) {
+      toast.error("Please complete all required fields before submitting.");
+      return;
     }
+
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          submittedAfterMs: Date.now() - formStartedAt,
+        }),
       });
       const data = await res.json();
-      if (res.ok) {
+
+      if (res.ok && data.success) {
         setSubmitted(true);
-        toast.success('Inquiry transmitted successfully.');
-        setFormData({ name: '', email: '', subject: 'Pillar 01 — The Becoming Institute', message: '' });
+        toast.success("Consultation request received.");
+        setFormData({
+          name: "",
+          organisation: "",
+          email: "",
+          challengeNature: challengeOptions[0],
+          supportType: supportOptions[0],
+          projectDescription: "",
+          website: "",
+        });
       } else {
-        toast.error(data.error || 'Submission failed. Please email advisory@zekiubor.com directly.');
+        toast.error(
+          data.error ||
+            `Unable to submit automatically. Please email ${SITE_CONFIG.email} directly.`
+        );
       }
     } catch {
-      toast.error('Network error. Please try again or reach out directly.');
+      toast.error(`Connection error. Please email ${SITE_CONFIG.email} directly.`);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100svh', overflowX: 'hidden', position: 'relative' }}>
-      <style>{`
-        @media (max-width: 767px) {
-          .ed-wrap { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
-          .ed-section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
-          .ed-grid-2, .ed-grid-3, .ed-grid-4, .ed-grid-5 { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
-          .hero-sub-row { grid-template-columns: 1fr !important; }
-          .hero-sub-row > div:last-child { justify-content: flex-start !important; }
-          .stats-row > div { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
-          .stats-row > div:last-child { border-bottom: none !important; }
-        }
-        @media (min-width: 768px) and (max-width: 1023px) {
-          .ed-grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
-          .ed-grid-5 { grid-template-columns: repeat(3, 1fr) !important; }
-        }
-      `}</style>
-      {/* Light subtle architectural ambient glow */}
-      <div className="ambient-glow-wrapper" style={{ opacity: 0.6 }}>
-        <div className="ambient-orb-gold top-[-5%] left-[-10%]" />
-        <div className="ambient-orb-blue top-[35%] right-[-10%]" />
-        <div className="ambient-orb-purple bottom-[10%] left-[5%]" />
-      </div>
-
+    <div className="ed-page" style={{ background: "var(--bg)", color: "var(--text)" }}>
       <Toaster
         position="top-center"
         toastOptions={{
           style: {
-            background: 'var(--bg-alt)',
-            color: 'var(--text)',
-            border: '1px solid var(--border-strong)',
-            fontSize: 13,
-            borderRadius: 0,
-            boxShadow: '0 8px 24px rgba(0,0,0,0.06)',
+            background: "#0F172A",
+            color: "#FFFFFF",
+            fontSize: "14px",
+            borderRadius: "2px",
           },
-          success: { iconTheme: { primary: '#A8822D', secondary: '#FFFFFF' } },
         }}
       />
       <Header />
 
-      <main style={{ position: 'relative', zIndex: 1 }}>
-        {/* ── HERO ───────────────────────────────────────────── */}
+      <main id="main-content" style={{ flex: 1, paddingTop: "4.75rem" }}>
+        {/* ── HERO ────────────────────────────────────────────────────────── */}
         <section
+          aria-labelledby="contact-heading"
           style={{
-            paddingTop: 'clamp(9rem, 18vh, 14rem)',
-            paddingBottom: 'var(--section-py)',
-            borderBottom: '1px solid var(--border)',
+            background: "var(--bg-alt)",
+            borderBottom: "1px solid var(--border)",
+            paddingTop: "clamp(3rem, 7vh, 5rem)",
+            paddingBottom: "clamp(2.5rem, 6vh, 4rem)",
           }}
         >
           <div className="ed-wrap">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3.5rem' }}>
-              <motion.span
-                className="ed-label"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1 }}
-              >
-                [ Direct Engagement ]
-              </motion.span>
-              <motion.span
-                className="ed-label"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 0.2 }}
-              >
-                Lagos · Pan-African · Global
-              </motion.span>
-            </div>
-
-            <motion.h1
-              className="ed-display"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              style={{ marginBottom: '3rem', maxWidth: '100%' }}
-            >
-              Initiate<br />
-              <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Strategic</em><br />
-              Dialogue
-            </motion.h1>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.35 }}
-              className="hero-sub-row"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr auto',
-                gap: '2rem',
-                alignItems: 'flex-end',
-              }}
-            >
-              <p style={{ maxWidth: 520, fontSize: 'clamp(0.95rem, 1.3vw, 1.15rem)', color: 'var(--text-muted)', lineHeight: 1.65, fontWeight: 300 }}>
-                For private 1:1 executive partnership, cohort admissions at The Becoming Institute, or institutional culture architecture with Mindvest Global.
-              </p>
-            </motion.div>
+            <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.85rem" }}>
+              Consultation &amp; Advisory Desk
+            </p>
+            <h1 id="contact-heading" className="ed-h1" style={{ maxWidth: "20ch", marginBottom: "1.25rem" }}>
+              Discuss a Business Challenge.
+            </h1>
+            <p className="ed-body" style={{ maxWidth: "60ch", fontSize: "1.0625rem" }}>
+              Submit a short consultation brief for Zeki Ubor and Alisa Consulting, or use the direct
+              email, LinkedIn, and WhatsApp channels below.
+            </p>
           </div>
         </section>
 
-        {/* ── INQUIRY & CONTACT SECTION WITH GLASS & TILT ────── */}
-        <section className="ed-section" style={{ borderBottom: '1px solid var(--border)' }}>
+        {/* ── FORM & DIRECT CHANNELS ──────────────────────────────────────── */}
+        <section aria-label="Consultation form and contact details" className="ed-section">
           <div className="ed-wrap">
-            <div className="ed-grid-2" style={{ alignItems: 'start', gap: 'clamp(3rem, 7vw, 7rem)' }}>
-              {/* Left Column: Glass Form & Fast-Track Calendar */}
-              <motion.div {...fadeUp}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-                  <span className="ed-label">
-                    [ Strategic Inquiry Form ]
-                  </span>
-                  <button
-                    onClick={() => openBookingModal()}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.45rem',
-                      background: 'rgba(226,190,120,0.12)',
-                      border: '1px solid var(--gold)',
-                      borderRadius: '4px',
-                      color: 'var(--gold)',
-                      padding: '4px 10px',
-                      fontSize: '10px',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      cursor: 'pointer',
-                      fontWeight: 600,
-                      transition: 'all 0.2s',
-                    }}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.background = 'var(--gold)';
-                      e.currentTarget.style.color = '#000';
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.background = 'rgba(226,190,120,0.12)';
-                      e.currentTarget.style.color = 'var(--gold)';
-                    }}
-                  >
-                    <FaCalendarAlt style={{ width: 11, height: 11 }} />
-                    <span>Skip to Calendar Booking</span>
-                  </button>
-                </div>
-
+            <div className="ed-grid-2" style={{ alignItems: "start" }}>
+              {/* Left: Consultation Enquiry Form */}
+              <div>
                 {submitted ? (
                   <div
-                    className="glass-panel-gold"
-                    style={{
-                      padding: '3rem 2rem',
-                      textAlign: 'center',
-                      borderRadius: '4px',
-                    }}
+                    role="status"
+                    aria-live="polite"
+                    className="ed-panel-accent"
+                    style={{ padding: "2.5rem", textAlign: "left" }}
                   >
-                    <HiCheckCircle style={{ width: 48, height: 48, color: 'var(--gold)', margin: '0 auto 1.5rem auto' }} />
-                    <h3 className="ed-h3" style={{ marginBottom: '1rem' }}>
-                      Inquiry Transmitted
-                    </h3>
-                    <p className="ed-body" style={{ maxWidth: 420, margin: '0 auto 2rem auto' }}>
-                      Your dossier has been securely routed to Zeki Ubor&apos;s executive advisory team. We will review your objectives and respond within 24–48 business hours.
+                    <HiCheckCircle
+                      aria-hidden="true"
+                      style={{ width: 42, height: 42, color: "#15803D", marginBottom: "1rem" }}
+                    />
+                    <h2 className="ed-h2" style={{ marginBottom: "0.85rem" }}>
+                      Consultation Request Received
+                    </h2>
+                    <p className="ed-body" style={{ marginBottom: "1.75rem" }}>
+                      Thank you for reaching out. Your enquiry has been routed to Zeki Ubor and the
+                      Alisa Consulting advisory team. We review all submissions confidentially and
+                      typically respond within one to two business days.
                     </p>
-                    <button
-                      onClick={() => setSubmitted(false)}
-                      className="ed-btn ed-btn--gold"
-                    >
-                      Transmit Another Inquiry
-                    </button>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
+                      <button
+                        type="button"
+                        onClick={() => setSubmitted(false)}
+                        className="ed-btn ed-btn--fill"
+                      >
+                        Submit Another Enquiry
+                      </button>
+                      <Link href="/alisa-consulting" className="ed-btn">
+                        Explore Alisa Consulting
+                      </Link>
+                    </div>
                   </div>
                 ) : (
-                  <div className="glass-panel" style={{ padding: 'clamp(2rem, 4vw, 3rem)', borderRadius: '4px' }}>
-                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                      <div>
-                        <label style={{ display: 'block', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-subtle)', marginBottom: '0.5rem' }}>
-                          Full Name *
-                        </label>
+                  <div
+                    style={{
+                      border: "1px solid var(--border-strong)",
+                      background: "#FFFFFF",
+                      padding: "clamp(1.5rem, 4vw, 2.5rem)",
+                      borderRadius: "2px",
+                    }}
+                  >
+                    <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
+                      Consultation Enquiry Form
+                    </h2>
+                    <p className="ed-body" style={{ fontSize: "0.9rem", marginBottom: "1.75rem" }}>
+                      Fields marked with * are required.
+                    </p>
+
+                    <form
+                      onSubmit={handleSubmit}
+                      noValidate
+                      style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}
+                    >
+                      {/* Honeypot field hidden from screen readers and visual users */}
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          position: "absolute",
+                          left: "-9999px",
+                          width: 1,
+                          height: 1,
+                          overflow: "hidden",
+                        }}
+                      >
+                        <label htmlFor="contact-website">Leave this field blank</label>
                         <input
+                          id="contact-website"
                           type="text"
-                          placeholder="e.g. Dr. Julian Vance"
-                          value={formData.name}
-                          onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                          required
-                          className="ed-input"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={formData.website}
+                          onChange={(e) =>
+                            setFormData((prev) => ({ ...prev, website: e.target.value }))
+                          }
                         />
                       </div>
 
                       <div>
-                        <label style={{ display: 'block', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-subtle)', marginBottom: '0.5rem' }}>
-                          Corporate / Personal Email *
+                        <label htmlFor="contact-name" className="ed-label-field">
+                          Name *
                         </label>
                         <input
-                          type="email"
-                          placeholder="e.g. julian@vanceventures.com"
-                          value={formData.email}
-                          onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                          id="contact-name"
+                          name="name"
+                          type="text"
                           required
+                          autoComplete="name"
+                          placeholder="Your full name"
+                          value={formData.name}
+                          onChange={(e) =>
+                            setFormData((prev) => ({ ...prev, name: e.target.value }))
+                          }
                           className="ed-input"
                         />
                       </div>
 
                       <div>
-                        <label style={{ display: 'block', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-subtle)', marginBottom: '0.5rem' }}>
-                          Area of Engagement *
+                        <label htmlFor="contact-organisation" className="ed-label-field">
+                          Organisation *
+                        </label>
+                        <input
+                          id="contact-organisation"
+                          name="organisation"
+                          type="text"
+                          required
+                          autoComplete="organization"
+                          placeholder="Company or institution name"
+                          value={formData.organisation}
+                          onChange={(e) =>
+                            setFormData((prev) => ({ ...prev, organisation: e.target.value }))
+                          }
+                          className="ed-input"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="contact-email" className="ed-label-field">
+                          Email *
+                        </label>
+                        <input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          placeholder="name@organisation.com"
+                          value={formData.email}
+                          onChange={(e) =>
+                            setFormData((prev) => ({ ...prev, email: e.target.value }))
+                          }
+                          className="ed-input"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="contact-challenge" className="ed-label-field">
+                          Nature of Business Challenge *
                         </label>
                         <select
-                          value={formData.subject}
-                          onChange={e => setFormData(prev => ({ ...prev, subject: e.target.value }))}
-                          className="ed-input"
-                          style={{ cursor: 'pointer', background: 'var(--bg)', color: 'var(--text)' }}
+                          id="contact-challenge"
+                          name="challengeNature"
+                          value={formData.challengeNature}
+                          onChange={(e) =>
+                            setFormData((prev) => ({ ...prev, challengeNature: e.target.value }))
+                          }
+                          className="ed-select"
                         >
-                          <option value="Pillar 01 — The Becoming Institute">Pillar 01 — The Becoming Institute (Identity & Cohorts)</option>
-                          <option value="Pillar 02 — Leadership Architecture">Pillar 02 — Leadership Architecture (Executive 1:1)</option>
-                          <option value="Pillar 03 — Mindvest Global">Pillar 03 — Mindvest Global (Corporate Culture)</option>
-                          <option value="Keynote & Masterclass Inquiries">Keynote & Masterclass Inquiries</option>
-                          <option value="General Strategic Advisory">General Strategic Advisory</option>
+                          {challengeOptions.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
                         </select>
                       </div>
 
                       <div>
-                        <label style={{ display: 'block', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-subtle)', marginBottom: '0.5rem' }}>
-                          Structural Context & Objectives *
+                        <label htmlFor="contact-support" className="ed-label-field">
+                          Type of Support Required *
+                        </label>
+                        <select
+                          id="contact-support"
+                          name="supportType"
+                          value={formData.supportType}
+                          onChange={(e) =>
+                            setFormData((prev) => ({ ...prev, supportType: e.target.value }))
+                          }
+                          className="ed-select"
+                        >
+                          {supportOptions.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label htmlFor="contact-description" className="ed-label-field">
+                          Brief Project Description *
                         </label>
                         <textarea
+                          id="contact-description"
+                          name="projectDescription"
                           rows={5}
-                          placeholder="Detail your current leadership terrain, institutional goals, or personal evolution priorities..."
-                          value={formData.message}
-                          onChange={e => setFormData(prev => ({ ...prev, message: e.target.value }))}
                           required
+                          placeholder="Outline your business context, key challenges, timeline, or desired outcomes..."
+                          value={formData.projectDescription}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              projectDescription: e.target.value,
+                            }))
+                          }
                           className="ed-textarea"
                         />
                       </div>
 
-                      <div style={{ paddingTop: '1rem' }}>
-                        <button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className="ed-btn ed-btn--fill"
-                          style={{ width: '100%', justifyContent: 'center', opacity: isSubmitting ? 0.6 : 1 }}
-                        >
-                          {isSubmitting ? 'Transmitting Dossier...' : 'Transmit Inquiry'}
-                          <HiArrowRight style={{ width: 13, height: 13 }} />
-                        </button>
-                      </div>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="ed-btn ed-btn--fill"
+                        style={{
+                          width: "100%",
+                          opacity: isSubmitting ? 0.65 : 1,
+                        }}
+                      >
+                        <span>
+                          {isSubmitting ? "Submitting Consultation Request..." : "Request Consultation"}
+                        </span>
+                        <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                      </button>
                     </form>
                   </div>
                 )}
-              </motion.div>
+              </div>
 
-              {/* Right Column: Direct Channels & Information */}
-              <motion.div
-                {...fadeUp}
-                transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}
-              >
-                <div>
-                  <span className="ed-label" style={{ display: 'block', marginBottom: '2rem' }}>
-                    [ Direct Channels ]
+              {/* Right: Direct Professional Channels */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+                <div className="ed-card">
+                  <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
+                    Professional Email
                   </span>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                    {[
-                      {
-                        title: 'Executive Advisory',
-                        email: 'advisory@zekiubor.com',
-                        desc: 'For private 1:1 executive partnership and crisis advisory.',
-                      },
-                      {
-                        title: 'The Becoming Institute',
-                        email: 'becoming@zekiubor.com',
-                        desc: 'Cohort applications, identity calibrations, and program inquiries.',
-                      },
-                      {
-                        title: 'Mindvest Global',
-                        email: 'enterprise@zekiubor.com',
-                        desc: 'Enterprise culture architecture, keynotes, and institutional design.',
-                      },
-                    ].map((channel, i) => (
-                      <TiltCard key={i} maxTilt={6} scale={1.015}>
-                        <div className="glass-card" style={{ padding: '1.75rem' }}>
-                          <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '0.4rem', fontWeight: 700 }}>
-                            Channel 0{i + 1}
-                          </span>
-                          <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text)', marginBottom: '0.3rem' }}>
-                            {channel.title}
-                          </h4>
-                          <a
-                            href={'mailto:' + channel.email}
-                            style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', transition: 'color 0.2s ease', display: 'inline-block', marginBottom: '0.4rem' }}
-                            onMouseEnter={e => (e.currentTarget.style.color = 'var(--gold)')}
-                            onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
-                          >
-                            {channel.email}
-                          </a>
-                          <p style={{ fontSize: 11, color: 'var(--text-subtle)', lineHeight: 1.5 }}>
-                            {channel.desc}
-                          </p>
-                        </div>
-                      </TiltCard>
-                    ))}
-                  </div>
+                  <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
+                    Direct Advisory Correspondence
+                  </h2>
+                  <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
+                    For executive advisory mandates, board briefings, or institutional proposals:
+                  </p>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="ed-btn"
+                    style={{ width: "100%", justifyContent: "space-between" }}
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                      <HiMail aria-hidden="true" style={{ width: 16, height: 16 }} />
+                      <span>{SITE_CONFIG.email}</span>
+                    </span>
+                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                  </a>
                 </div>
 
-                {/* Operations & Turnaround with glass */}
-                <div className="glass-panel" style={{ padding: '1.5rem', borderRadius: '4px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
-                  <div>
-                    <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '0.3rem', fontWeight: 700 }}>
-                      Primary Hub
+                <div className="ed-card">
+                  <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
+                    Executive Network
+                  </span>
+                  <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
+                    Connect on LinkedIn
+                  </h2>
+                  <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
+                    Follow Zeki Ubor&apos;s ongoing commentary on enterprise strategy, governance,
+                    and organisational systems.
+                  </p>
+                  <a
+                    href={SITE_CONFIG.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ed-btn ed-btn--gold"
+                    style={{ width: "100%", justifyContent: "space-between" }}
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                      <FaLinkedinIn aria-hidden="true" style={{ width: 15, height: 15 }} />
+                      <span>Connect on LinkedIn</span>
                     </span>
-                    <span style={{ fontSize: 13, color: 'var(--text)', fontWeight: 500 }}>
-                      Lagos, Nigeria
-                    </span>
-                    <span style={{ fontSize: 11, color: 'var(--text-subtle)', display: 'block', marginTop: '0.2rem' }}>
-                      Global Engagements
-                    </span>
-                  </div>
-
-                  <div>
-                    <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '0.3rem', fontWeight: 700 }}>
-                      Response Protocol
-                    </span>
-                    <span style={{ fontSize: 13, color: 'var(--text)', fontWeight: 500 }}>
-                      24–48 Hours
-                    </span>
-                    <span style={{ fontSize: 11, color: 'var(--text-subtle)', display: 'block', marginTop: '0.2rem' }}>
-                      Strict Confidentiality
-                    </span>
-                  </div>
+                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                  </a>
                 </div>
 
-                {/* Blockquote with glass-panel-gold */}
-                <TiltCard maxTilt={4} scale={1.01}>
-                  <div className="glass-panel-gold" style={{ padding: '1.75rem', borderRadius: '4px', borderLeft: '3px solid var(--gold)' }}>
-                    <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.15rem', color: 'var(--text)', lineHeight: 1.4, marginBottom: '0.5rem' }}>
-                      &ldquo;A building is not just a place to be, but a way to be. Your inner architecture is the most monumental structure you will ever design.&rdquo;
-                    </p>
-                    <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', fontWeight: 700 }}>
-                      — Zeki Ubor
+                <div className="ed-card">
+                  <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
+                    Mobile-Friendly Direct Line
+                  </span>
+                  <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
+                    WhatsApp Advisory Desk
+                  </h2>
+                  <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
+                    Reach out directly on mobile to coordinate an introductory call or clarify
+                    consulting scope.
+                  </p>
+                  <a
+                    href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                      "Hello Zeki, I would like to discuss a business challenge and explore working with Alisa Consulting."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ed-btn"
+                    style={{ width: "100%", justifyContent: "space-between" }}
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                      <FaWhatsapp aria-hidden="true" style={{ width: 16, height: 16, color: "#15803D" }} />
+                      <span>WhatsApp ({SITE_CONFIG.phoneDisplay})</span>
                     </span>
+                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                  </a>
+                </div>
+
+                <div className="ed-surface-alt" style={{ padding: "1.5rem" }}>
+                  <div className="ed-grid-2" style={{ gap: "1.25rem" }}>
+                    <div>
+                      <span className="ed-label" style={{ display: "block", marginBottom: "0.25rem" }}>
+                        Operating Base
+                      </span>
+                      <span style={{ fontWeight: 600, fontSize: "0.95rem" }}>Lagos, Nigeria</span>
+                      <span style={{ display: "block", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
+                        Advisory across Africa &amp; international markets
+                      </span>
+                    </div>
+                    <div>
+                      <span className="ed-label" style={{ display: "block", marginBottom: "0.25rem" }}>
+                        Consulting Practice
+                      </span>
+                      <Link
+                        href="/alisa-consulting"
+                        style={{ fontWeight: 600, fontSize: "0.95rem", color: "var(--navy)", textDecoration: "underline" }}
+                      >
+                        Alisa Consulting
+                      </Link>
+                      <span style={{ display: "block", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
+                        Confidential client handling
+                      </span>
+                    </div>
                   </div>
-                </TiltCard>
-              </motion.div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

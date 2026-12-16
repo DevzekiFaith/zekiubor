@@ -1,138 +1,143 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaWhatsapp } from 'react-icons/fa';
-import { HiX, HiArrowRight } from 'react-icons/hi';
+import { useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaWhatsapp } from "react-icons/fa";
+import { HiX, HiArrowRight } from "react-icons/hi";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 const quickTopics = [
-  { label: 'Executive Advisory',    text: 'Hello Zeki, I am interested in private 1-on-1 executive advisory and leadership architecture.' },
-  { label: 'The Becoming Institute',text: 'Hello Zeki, I would like to inquire about The Becoming Institute and masterclass.' },
-  { label: 'Keynote / Masterclass', text: 'Hello Zeki, I would like to inquire about a keynote or institutional leadership masterclass.' },
+  {
+    label: "Enterprise Strategy & Transformation",
+    text: "Hello Zeki, I would like to discuss an enterprise strategy or transformation challenge.",
+  },
+  {
+    label: "Alisa Consulting — Advisory Engagement",
+    text: "Hello Zeki, I would like to explore engaging Alisa Consulting for our organisation.",
+  },
+  {
+    label: "Financial Modelling & Business Development",
+    text: "Hello Zeki, I am seeking advisory on financial modelling or growth strategy.",
+  },
+  {
+    label: "Capacity Building & Organisational Alignment",
+    text: "Hello Zeki, I would like to discuss organisational alignment or workforce capacity building.",
+  },
 ];
 
 export default function WhatsAppConcierge() {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState(quickTopics[0].text);
 
-  const startChatUrl = `https://wa.me/2349119059859?text=${encodeURIComponent(selectedTopic)}`;
+  const startChatUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    selectedTopic
+  )}`;
 
   return (
-    <div style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 120 }}>
-      {/* Floating Concierge Popover */}
+    <div style={{ position: "fixed", bottom: "1.5rem", right: "1.5rem", zIndex: 120 }}>
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            role="dialog"
+            aria-label="Direct WhatsApp advisory desk"
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
             style={{
-              position: 'absolute',
-              bottom: '4.5rem',
+              position: "absolute",
+              bottom: "4.25rem",
               right: 0,
-              width: 'min(360px, calc(100vw - 2.5rem))',
-              background: 'var(--bg-alt)',
-              border: '1px solid var(--border)',
-              borderRadius: '8px',
-              boxShadow: '0 20px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(226,190,120,0.15)',
-              overflow: 'hidden',
-              backdropFilter: 'blur(16px)',
+              width: "min(350px, calc(100vw - 2rem))",
+              background: "#FFFFFF",
+              border: "1px solid var(--border-strong)",
+              borderRadius: "4px",
+              boxShadow: "0 20px 44px -10px rgba(15, 23, 42, 0.22)",
+              overflow: "hidden",
             }}
           >
-            {/* Header bar */}
             <div
               style={{
-                padding: '1.25rem 1.25rem 1rem',
-                borderBottom: '1px solid var(--border)',
-                background: 'linear-gradient(180deg, rgba(226,190,120,0.08) 0%, transparent 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
+                padding: "1rem 1.25rem",
+                borderBottom: "1px solid var(--border)",
+                background: "var(--bg-alt)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div style={{ position: 'relative', width: 44, height: 44 }}>
-                  <Image
-                    src="/icon.png"
-                    alt="Zeki Ubor"
-                    width={44}
-                    height={44}
-                    style={{ borderRadius: '50%', border: '2px solid var(--gold)', objectFit: 'cover' }}
-                  />
-                  {/* Green pulse dot */}
-                  <span
-                    style={{
-                      position: 'absolute',
-                      bottom: 0,
-                      right: 0,
-                      width: 12,
-                      height: 12,
-                      borderRadius: '50%',
-                      background: '#25D366',
-                      border: '2px solid var(--bg-alt)',
-                      boxShadow: '0 0 8px #25D366',
-                    }}
-                  />
-                </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                <Image
+                  src="/icon.png"
+                  alt="Zeki Ubor"
+                  width={40}
+                  height={40}
+                  style={{
+                    borderRadius: "50%",
+                    border: "2px solid var(--gold-accent)",
+                    objectFit: "cover",
+                  }}
+                />
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text)' }}>Zeki Ubor</span>
-                    <span style={{ fontSize: '9px', padding: '1px 5px', borderRadius: '3px', background: 'rgba(226,190,120,0.2)', color: 'var(--gold)', letterSpacing: '0.1em' }}>ADVISORY</span>
+                  <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--text)" }}>
+                    Zeki Ubor
                   </div>
-                  <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block' }}>
-                    Direct Executive Concierge
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", display: "block" }}>
+                    Alisa Consulting · Direct Desk
                   </span>
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                aria-label="Close concierge"
+                aria-label="Close direct advisory desk"
                 style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--text-muted)',
-                  cursor: 'pointer',
-                  padding: '4px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: '4px',
-                  transition: 'color 0.2s',
+                  background: "#FFFFFF",
+                  border: "1px solid var(--border)",
+                  color: "var(--text)",
+                  cursor: "pointer",
+                  padding: "4px",
+                  borderRadius: "2px",
                 }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--text)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
               >
-                <HiX style={{ width: 18, height: 18 }} />
+                <HiX aria-hidden="true" style={{ width: 16, height: 16 }} />
               </button>
             </div>
 
-            {/* Body */}
-            <div style={{ padding: '1.25rem' }}>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '1rem' }}>
-                Have a confidential inquiry or seeking immediate clarity on your leadership architecture? Select a focus topic:
+            <div style={{ padding: "1.25rem" }}>
+              <p
+                style={{
+                  fontSize: "0.8125rem",
+                  color: "var(--text-muted)",
+                  lineHeight: 1.55,
+                  marginBottom: "0.85rem",
+                }}
+              >
+                Select an area of focus to initiate a direct WhatsApp message:
               </p>
 
-              {/* Quick topics */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.25rem' }}>
-                {quickTopics.map((item, idx) => {
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginBottom: "1rem" }}>
+                {quickTopics.map((item) => {
                   const isSelected = selectedTopic === item.text;
                   return (
                     <button
-                      key={idx}
+                      type="button"
+                      key={item.label}
                       onClick={() => setSelectedTopic(item.text)}
                       style={{
-                        textAlign: 'left',
-                        padding: '0.6rem 0.85rem',
-                        fontSize: '11px',
-                        borderRadius: '4px',
-                        border: isSelected ? '1px solid var(--gold)' : '1px solid var(--border)',
-                        background: isSelected ? 'rgba(226,190,120,0.12)' : 'var(--bg)',
-                        color: isSelected ? 'var(--gold)' : 'var(--text)',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease',
+                        textAlign: "left",
+                        padding: "0.6rem 0.8rem",
+                        fontSize: "0.8125rem",
+                        fontWeight: isSelected ? 600 : 400,
+                        borderRadius: "2px",
+                        border: isSelected
+                          ? "1px solid var(--navy)"
+                          : "1px solid var(--border-strong)",
+                        background: isSelected ? "rgba(20, 43, 84, 0.06)" : "#FFFFFF",
+                        color: isSelected ? "var(--navy)" : "var(--text)",
+                        cursor: "pointer",
                       }}
                     >
                       {item.label}
@@ -141,110 +146,78 @@ export default function WhatsAppConcierge() {
                 })}
               </div>
 
-              {/* Direct WhatsApp Action Button */}
               <a
                 href={startChatUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="ed-btn"
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '0.6rem',
-                  width: '100%',
-                  padding: '0.85rem 1.25rem',
-                  borderRadius: '4px',
-                  background: '#25D366',
-                  color: '#ffffff',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  textDecoration: 'none',
-                  boxShadow: '0 4px 16px rgba(37, 211, 102, 0.35)',
-                  transition: 'opacity 0.2s ease, transform 0.2s ease',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.opacity = '0.92';
-                  e.currentTarget.style.transform = 'translateY(-1px)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.opacity = '1';
-                  e.currentTarget.style.transform = 'translateY(0)';
+                  width: "100%",
+                  background: "#15803D",
+                  borderColor: "#15803D",
+                  color: "#FFFFFF",
+                  fontSize: "0.75rem",
                 }}
               >
-                <FaWhatsapp style={{ width: 17, height: 17 }} />
-                <span>Start Direct WhatsApp</span>
-                <HiArrowRight style={{ width: 14, height: 14 }} />
+                <FaWhatsapp aria-hidden="true" style={{ width: 16, height: 16 }} />
+                <span>Start WhatsApp Conversation</span>
+                <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
               </a>
-
-              <div style={{ marginTop: '0.75rem', textAlign: 'center' }}>
-                <span style={{ fontSize: '10px', color: 'var(--text-subtle)' }}>
-                  Response window: typically within 2 hours
-                </span>
-              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Floating Trigger Button */}
-      <motion.button
-        onClick={() => setIsOpen(prev => !prev)}
-        aria-label="Open WhatsApp Advisory Concierge"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-label="Open direct WhatsApp advisory menu"
+        aria-expanded={isOpen}
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.65rem',
-          padding: '0.75rem 1.15rem 0.75rem 0.85rem',
-          borderRadius: '9999px',
-          background: 'var(--bg-alt)',
-          border: '1px solid var(--border)',
-          color: 'var(--text)',
-          cursor: 'pointer',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.36), 0 0 0 1px rgba(37, 211, 102, 0.2)',
-          backdropFilter: 'blur(12px)',
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "0.6rem",
+          padding: "0.65rem 1rem 0.65rem 0.75rem",
+          borderRadius: "9999px",
+          background: "#FFFFFF",
+          border: "1px solid var(--border-strong)",
+          color: "var(--text)",
+          cursor: "pointer",
+          boxShadow: "0 10px 28px -6px rgba(15, 23, 42, 0.22)",
         }}
       >
         <span
           style={{
-            position: 'relative',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 32,
-            height: 32,
-            borderRadius: '50%',
-            background: '#25D366',
-            color: '#fff',
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 30,
+            height: 30,
+            borderRadius: "50%",
+            background: "#15803D",
+            color: "#FFFFFF",
             flexShrink: 0,
-            boxShadow: '0 2px 10px rgba(37,211,102,0.4)',
           }}
         >
-          <FaWhatsapp style={{ width: 18, height: 18 }} />
+          <FaWhatsapp aria-hidden="true" style={{ width: 16, height: 16 }} />
+        </span>
+        <span style={{ textAlign: "left", lineHeight: 1.2 }}>
           <span
             style={{
-              position: 'absolute',
-              top: -1,
-              right: -1,
-              width: 9,
-              height: 9,
-              borderRadius: '50%',
-              background: '#25D366',
-              border: '2px solid var(--bg-alt)',
-              animation: 'pulse 2s infinite',
+              display: "block",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              letterSpacing: "0.04em",
+              color: "var(--text)",
             }}
-          />
-        </span>
-        <div style={{ textAlign: 'left', lineHeight: 1.15 }}>
-          <span style={{ display: 'block', fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-            Advisory Concierge
+          >
+            Advisory Desk
           </span>
-          <span style={{ fontSize: '9px', color: '#25D366', fontWeight: 600 }}>WhatsApp Direct</span>
-        </div>
-      </motion.button>
+          <span style={{ fontSize: "0.6875rem", color: "#15803D", fontWeight: 600 }}>
+            WhatsApp Direct
+          </span>
+        </span>
+      </button>
     </div>
   );
 }

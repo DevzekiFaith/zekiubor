@@ -1,14 +1,13 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://zekiubor.com';
-
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/admin/', '/private/'],
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/api/", "/admin/", "/private/"],
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${SITE_CONFIG.domain}/sitemap.xml`,
   };
 }

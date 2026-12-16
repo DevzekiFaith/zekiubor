@@ -7,6 +7,7 @@ import CookieBanner from "@/components/CookieBanner/CookieBanner";
 import PageTransition from "@/components/PageTransition/PageTransition";
 import WhatsAppConcierge from "@/components/WhatsAppConcierge/WhatsAppConcierge";
 import BookingModal from "@/components/BookingModal/BookingModal";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,95 +18,93 @@ const inter = Inter({
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  themeColor: '#0a0a0a',
+  themeColor: "#142B54",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://zekiubor.com'),
+  metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "Zeki Ubor | Human Architecture & Leadership Strategist",
+    default: "Zeki Ubor | Business Strategist & Organisational Transformation Consultant",
     template: "%s | Zeki Ubor",
   },
-  description: "Zeki Ubor is a Human Architecture Strategist and founder of The Becoming Institute. He helps founders, executives, and visionaries eliminate decision friction, rebuild identity architecture, and scale authentic leadership impact across Africa and globally.",
+  description:
+    "Zeki Ubor is a Business Strategist, Organisational Transformation Consultant, and Enterprise Development Professional. Advisory and institutional transformation services are delivered through Alisa Consulting.",
   keywords: [
     "Zeki Ubor",
-    "Human Architecture",
-    "Leadership Strategist",
+    "Business Strategist",
+    "Organisational Transformation Consultant",
+    "Enterprise Development",
+    "Alisa Consulting",
+    "Strategic Planning",
+    "Financial Modelling",
+    "Organisational Strategy",
+    "Operating Systems Development",
     "The Becoming Institute",
-    "Human Architecture Framework",
-    "Executive Coach Nigeria",
-    "Leadership Architecture",
-    "Organizational Architecture",
-    "Personal Development",
-    "Mindset Coach Africa",
-    "Identity Architecture",
-    "Executive Coaching Lagos",
-    "Founder Coaching",
-    "Leadership Development Nigeria",
-    "Human Potential",
-    "mindvestglobalresources",
-    "Mindvest Global Resources",
-    "Pan-African Leadership",
-    "Becoming Institute Nigeria",
+    "Business Advisory Nigeria",
+    "Management Consulting Lagos",
   ],
-  authors: [{ name: "Zeki Ubor", url: "https://zekiubor.com" }],
-  creator: "Zeki Ubor",
-  publisher: "Zeki Ubor | The Becoming Institute",
+  authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.domain }],
+  creator: SITE_CONFIG.name,
+  publisher: SITE_CONFIG.name,
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   icons: {
     icon: [
-      { url: '/icon.png', type: 'image/png', sizes: '180x180' },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon.png", type: "image/png", sizes: "180x180" },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', type: 'image/png', sizes: '512x512' },
-    ],
-    shortcut: '/icon.png',
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/icon.png",
   },
   openGraph: {
-    title: "Zeki Ubor | Human Architecture & Leadership Strategist",
-    description: "Discover the architecture of your potential. Zeki Ubor helps founders and executives eliminate decision friction, rebuild identity, and scale authentic leadership impact — across Africa and globally.",
+    title: "Zeki Ubor | Business Strategist & Organisational Transformation Consultant",
+    description:
+      "Helping businesses, leaders, and institutions align strategy, financial discipline, organisational structure, and operating systems for sustainable growth.",
     type: "website",
-    locale: "en_US",
-    url: "https://zekiubor.com",
+    locale: "en_GB",
+    url: SITE_CONFIG.domain,
     siteName: "Zeki Ubor",
     images: [
       {
-        url: '/ZekiUbor.webp',
+        url: "/ZekiUbor.webp",
         width: 1080,
         height: 1080,
-        alt: 'Zeki Ubor — Human Architecture Strategist',
-        type: 'image/webp',
-      }
+        alt: "Zeki Ubor — Business Strategist & Organisational Transformation Consultant",
+        type: "image/webp",
+      },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: "Zeki Ubor | Human Architecture & Leadership",
-    description: "Architectural strategy for founders, executives and visionaries. Rebuild identity. Scale under pressure. Engineer sustainable impact.",
-    creator: '@zekiubor',
-    images: ['/ZekiUbor.webp'],
+    card: "summary_large_image",
+    title: "Zeki Ubor | Business Strategist & Organisational Transformation Consultant",
+    description:
+      "Enterprise transformation, strategic planning, financial modelling, and organisational systems development — delivered through Alisa Consulting.",
+    creator: "@zekiubor",
+    images: ["/ZekiUbor.webp"],
   },
   alternates: {
-    canonical: 'https://zekiubor.com',
+    canonical: SITE_CONFIG.domain,
   },
-  category: 'Business & Leadership',
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
+  category: "Business & Management Consulting",
 };
 
 export default function RootLayout({
@@ -118,29 +117,26 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://zekiubor.com/#person",
-        name: "Zeki Ubor",
-        url: "https://zekiubor.com",
-        image: "https://zekiubor.com/ZekiUbor.webp",
-        jobTitle: "Human Architecture Strategist",
-        description: "Zeki Ubor is a Human Architecture Strategist who helps founders, executives, and visionaries rebuild identity architecture, eliminate decision friction, and scale sustainable leadership impact.",
+        "@id": `${SITE_CONFIG.domain}/#person`,
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.domain,
+        image: `${SITE_CONFIG.domain}/ZekiUbor.webp`,
+        jobTitle: "Business Strategist & Organisational Transformation Consultant",
+        description:
+          "Zeki Ubor is a Business Strategist, Organisational Transformation Consultant, and Enterprise Development Professional advising founders, executives, and institutions.",
         sameAs: [
-          "https://www.linkedin.com/in/zekiubor",
-          "https://x.com/zekiubor",
-          "https://instagram.com/zekiubor",
-          "https://youtube.com/@zekiubor",
-          "https://www.mindvestglobalresources.com.ng",
+          SITE_CONFIG.linkedin,
+          SITE_CONFIG.twitter,
+          SITE_CONFIG.instagram,
+          SITE_CONFIG.youtube,
         ],
-        affiliation: {
-          "@type": "Organization",
-          name: "The Becoming Institute",
-          url: "https://zekiubor.com",
-        },
         worksFor: {
-          "@type": "Organization",
-          name: "Mindvest Global Resources",
-          url: "https://www.mindvestglobalresources.com.ng",
+          "@id": `${SITE_CONFIG.domain}/#alisa-consulting`,
         },
+        affiliation: [
+          { "@id": `${SITE_CONFIG.domain}/#alisa-consulting` },
+          { "@id": `${SITE_CONFIG.domain}/#becoming-institute` },
+        ],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Lagos",
@@ -148,32 +144,38 @@ export default function RootLayout({
         },
       },
       {
-        "@type": "Organization",
-        "@id": "https://zekiubor.com/#organization",
-        name: "The Becoming Institute",
-        url: "https://zekiubor.com",
-        logo: "https://zekiubor.com/ZekiUbor.webp",
-        founder: { "@id": "https://zekiubor.com/#person" },
-        description: "A sanctuary for individual transformation and Human Architecture. Helping visionaries deconstruct limiting identities and build a self that commands lasting authority.",
-        sameAs: [
-          "https://www.mindvestglobalresources.com.ng",
-        ],
+        "@type": "ProfessionalService",
+        "@id": `${SITE_CONFIG.domain}/#alisa-consulting`,
+        name: SITE_CONFIG.consultingPractice.name,
+        url: `${SITE_CONFIG.domain}/alisa-consulting`,
+        description:
+          "We help businesses work better, grow strategically and achieve better results. Principal divisions: Enterprise Strategy, Organisational Alignment, and Capacity Building.",
+        founder: { "@id": `${SITE_CONFIG.domain}/#person` },
+        areaServed: ["Africa", "Global"],
         contactPoint: {
           "@type": "ContactPoint",
+          email: SITE_CONFIG.alisaEmail,
           telephone: "+234-911-905-9859",
-          contactType: "customer service",
+          contactType: "consultation",
           availableLanguage: "English",
         },
       },
       {
+        "@type": "Organization",
+        "@id": `${SITE_CONFIG.domain}/#becoming-institute`,
+        name: SITE_CONFIG.learningPartner.name,
+        description:
+          "Human development, professional learning, and institutional capacity-development partner supporting workforce and leadership capability.",
+      },
+      {
         "@type": "WebSite",
-        "@id": "https://zekiubor.com/#website",
-        url: "https://zekiubor.com",
+        "@id": `${SITE_CONFIG.domain}/#website`,
+        url: SITE_CONFIG.domain,
         name: "Zeki Ubor",
-        publisher: { "@id": "https://zekiubor.com/#organization" },
+        publisher: { "@id": `${SITE_CONFIG.domain}/#person` },
         potentialAction: {
           "@type": "SearchAction",
-          target: "https://zekiubor.com/?s={search_term_string}",
+          target: `${SITE_CONFIG.domain}/insights?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },
@@ -181,25 +183,29 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className="overflow-x-hidden">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className="overflow-x-hidden"
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Favicon — headshot PNG (PNG is universally supported across all browsers) */}
         <link rel="icon" href="/icon.png" type="image/png" sizes="180x180" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="512x512" />
-        <link rel="shortcut icon" href="/icon.png" type="image/png" />
       </head>
-      <body className={`${inter.variable} ${cormorantGaramond.variable} antialiased overflow-x-hidden`} suppressHydrationWarning>
+      <body
+        className={`${inter.variable} ${cormorantGaramond.variable} antialiased overflow-x-hidden`}
+        suppressHydrationWarning
+      >
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ThemeProvider>
-          <PageTransition>
-            {children}
-          </PageTransition>
+          <PageTransition>{children}</PageTransition>
           <CookieBanner />
           <WhatsAppConcierge />
           <BookingModal />

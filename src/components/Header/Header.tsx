@@ -1,90 +1,123 @@
-'use client';
-import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenu, HiX, HiArrowRight } from 'react-icons/hi';
-import { FaWhatsapp } from 'react-icons/fa';
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { HiMenu, HiX, HiArrowRight } from "react-icons/hi";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { SITE_CONFIG } from "@/lib/site-config";
+
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/expertise", label: "Expertise" },
+  { href: "/insights", label: "Insights" },
+  { href: "/alisa-consulting", label: "Alisa Consulting" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Header() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = [
-    { href: '/',        label: 'Home' },
-    { href: '/about',   label: 'About' },
-    { href: '/services',label: 'Pillars' },
-    { href: 'https://www.mindvestglobalresources.com.ng/blog', label: 'Notes', external: true },
-    { href: '/contact', label: 'Inquiry' },
-  ];
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <>
-      <header className={`ed-nav${scrolled ? ' scrolled' : ''}`}>
-        {/* Left — Brand */}
-        <Link href="/" className="ed-nav__brand" aria-label="Zeki Ubor home">
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--text)', lineHeight: 1 }}>
-            Zeki Ubor
-          </span>
-          <span className="ed-label" style={{ marginTop: '3px' }}>Human Architecture</span>
-        </Link>
-
-        {/* Center — Links */}
-        <nav aria-label="Main navigation">
-          <ul className="ed-nav__links">
-            {navItems.map(item => (
-              <li key={item.href}>
-                {item.external ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link href={item.href}>{item.label}</Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Right — CTA + Mobile toggle */}
-        <div className="ed-nav__right" style={{ gap: '1.25rem', display: 'flex', alignItems: 'center' }}>
-          <Link
-            href="/contact"
-            className="ed-btn ed-btn--gold"
-            style={{ display: 'none' }}
-            id="header-cta-desktop"
-          >
-            Inquiry
-            <HiArrowRight style={{ width: 12, height: 12 }} />
+      <header className={`ed-nav${scrolled ? " scrolled" : ""}`}>
+        <div className="ed-nav__inner">
+          {/* Brand */}
+          <Link href="/" className="ed-nav__brand" aria-label="Zeki Ubor — Home">
+            <span
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "1.3rem",
+                fontWeight: 700,
+                letterSpacing: "-0.015em",
+                color: "var(--text)",
+                lineHeight: 1.05,
+              }}
+            >
+              Zeki Ubor
+            </span>
+            <span
+              style={{
+                fontSize: "0.6875rem",
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "var(--gold)",
+              }}
+            >
+              Strategy &amp; Transformation
+            </span>
           </Link>
-          <style>{`
-            @media (min-width: 768px) {
-              #header-cta-desktop { display: inline-flex !important; }
-            }
-          `}</style>
 
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setIsOpen(true)}
-            aria-label="Open menu"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text)', display: 'flex' }}
-            className="md-menu-btn"
-            id="mobile-menu-btn"
-          >
-            <HiMenu style={{ width: 22, height: 22 }} />
-          </button>
-          <style>{`
-            @media (min-width: 768px) { #mobile-menu-btn { display: none !important; } }
-          `}</style>
+          {/* Primary Desktop Navigation */}
+          <nav aria-label="Primary navigation">
+            <ul className="ed-nav__links">
+              {navItems.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {/* Right CTA & Mobile Menu Toggle */}
+          <div className="ed-nav__right">
+            <Link
+              href="/contact"
+              className="ed-btn ed-btn--fill hidden md:inline-flex"
+              style={{ padding: "0.6rem 1.15rem", fontSize: "0.75rem" }}
+            >
+              <span>Request Advisory</span>
+              <HiArrowRight aria-hidden="true" style={{ width: 13, height: 13 }} />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation-drawer"
+              className="lg:hidden inline-flex items-center justify-center p-2 rounded-sm border border-slate-300 text-slate-900 bg-white"
+            >
+              <HiMenu aria-hidden="true" style={{ width: 22, height: 22 }} />
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -93,157 +126,200 @@ export default function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', zIndex: 200 }}
+              aria-hidden="true"
+              style={{
+                position: "fixed",
+                inset: 0,
+                background: "rgba(15, 23, 42, 0.55)",
+                backdropFilter: "blur(4px)",
+                zIndex: 200,
+              }}
             />
             <motion.div
-              initial={{ x: '100%' }}
+              id="mobile-navigation-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              initial={{ x: "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 280 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 32, stiffness: 300 }}
               style={{
-                position: 'fixed', right: 0, top: 0, bottom: 0,
-                width: '100%', maxWidth: 320,
-                background: 'var(--bg-alt)',
-                borderLeft: '1px solid var(--border)',
+                position: "fixed",
+                right: 0,
+                top: 0,
+                bottom: 0,
+                width: "100%",
+                maxWidth: 360,
+                background: "#FFFFFF",
+                borderLeft: "1px solid var(--border-strong)",
                 zIndex: 201,
-                display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-                padding: '2.5rem 2rem',
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                padding: "1.75rem",
+                overflowY: "auto",
               }}
             >
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
-                  <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>
-                    Zeki Ubor
-                  </span>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    paddingBottom: "1.25rem",
+                    borderBottom: "1px solid var(--border)",
+                    marginBottom: "1.5rem",
+                  }}
+                >
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: "1.25rem",
+                        fontWeight: 700,
+                        color: "var(--text)",
+                      }}
+                    >
+                      Zeki Ubor
+                    </div>
+                    <div className="ed-label" style={{ color: "var(--gold)" }}>
+                      Alisa Consulting
+                    </div>
+                  </div>
                   <button
+                    type="button"
                     onClick={() => setIsOpen(false)}
-                    aria-label="Close menu"
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+                    aria-label="Close navigation menu"
+                    style={{
+                      background: "var(--bg-alt)",
+                      border: "1px solid var(--border-strong)",
+                      borderRadius: "2px",
+                      padding: "0.45rem",
+                      cursor: "pointer",
+                      color: "var(--text)",
+                    }}
                   >
-                    <HiX style={{ width: 22, height: 22 }} />
+                    <HiX aria-hidden="true" style={{ width: 20, height: 20 }} />
                   </button>
                 </div>
 
-                <nav>
-                  {navItems.map((item, i) => (
-                    <motion.div
-                      key={item.href}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.06 }}
-                    >
-                      {item.external ? (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setIsOpen(false)}
-                          style={{
-                            display: 'block',
-                            padding: '0.85rem 0',
-                            borderBottom: '1px solid var(--border)',
-                            fontFamily: 'var(--font-display)',
-                            fontSize: '1.5rem',
-                            fontWeight: 600,
-                            color: 'var(--text)',
-                            textDecoration: 'none',
-                            letterSpacing: '-0.01em',
-                            transition: 'color 0.2s ease',
-                          }}
-                        >
-                          {item.label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={item.href}
-                          onClick={() => setIsOpen(false)}
-                          style={{
-                            display: 'block',
-                            padding: '0.85rem 0',
-                            borderBottom: '1px solid var(--border)',
-                            fontFamily: 'var(--font-display)',
-                            fontSize: '1.5rem',
-                            fontWeight: 600,
-                            color: 'var(--text)',
-                            textDecoration: 'none',
-                            letterSpacing: '-0.01em',
-                            transition: 'color 0.2s ease',
-                          }}
-                        >
-                          {item.label}
-                        </Link>
-                      )}
-                    </motion.div>
-                  ))}
+                <nav aria-label="Mobile navigation links">
+                  <ul style={{ listStyle: "none" }}>
+                    {navItems.map((item) => {
+                      const active = isActive(item.href);
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setIsOpen(false)}
+                            aria-current={active ? "page" : undefined}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              padding: "0.9rem 0.25rem",
+                              borderBottom: "1px solid var(--border)",
+                              fontFamily: "var(--font-display)",
+                              fontSize: "1.35rem",
+                              fontWeight: 600,
+                              color: active ? "var(--navy)" : "var(--text)",
+                              textDecoration: "none",
+                            }}
+                          >
+                            <span>{item.label}</span>
+                            {active && (
+                              <span
+                                style={{
+                                  fontSize: "0.6875rem",
+                                  fontFamily: "var(--font-body)",
+                                  textTransform: "uppercase",
+                                  letterSpacing: "0.12em",
+                                  color: "var(--gold)",
+                                }}
+                              >
+                                Current
+                              </span>
+                            )}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </nav>
 
-                {/* Quick Contact Info */}
-                <div style={{ marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid var(--border)' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <div style={{ marginTop: "1.75rem", display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    style={{
+                      fontSize: "0.875rem",
+                      color: "var(--text-muted)",
+                      textDecoration: "none",
+                      fontWeight: 500,
+                    }}
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                  <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
                     <a
-                      href="https://wa.me/2349119059859?text=Hello%20Zeki%2C%20I%20am%20reaching%20out%20via%20your%20website"
+                      href={SITE_CONFIG.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.6rem',
-                        fontSize: '0.9rem',
-                        color: 'var(--text-muted)',
-                        textDecoration: 'none',
-                        transition: 'color 0.2s ease',
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        fontSize: "0.8125rem",
+                        color: "var(--navy)",
+                        fontWeight: 600,
+                        textDecoration: "none",
                       }}
-                      onMouseEnter={e => (e.currentTarget.style.color = '#25D366')}
-                      onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
                     >
-                      <span
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          width: 22,
-                          height: 22,
-                          borderRadius: '50%',
-                          background: '#25D366',
-                          color: '#fff',
-                          flexShrink: 0,
-                        }}
-                      >
-                        <FaWhatsapp style={{ width: 12, height: 12 }} />
-                      </span>
-                      <span>+234 911 905 9859</span>
-                      <span style={{ fontSize: '10px', color: '#25D366', fontWeight: 600 }}>WhatsApp</span>
+                      <FaLinkedinIn aria-hidden="true" />
+                      <span>LinkedIn</span>
                     </a>
                     <a
-                      href="mailto:lightwavesupport@gmail.com"
+                      href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                        "Hello Zeki, I would like to discuss a business strategy or organisational transformation challenge."
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        fontSize: '0.9rem',
-                        color: 'var(--text-muted)',
-                        textDecoration: 'none',
-                        transition: 'color 0.2s ease',
-                        textTransform: 'none',
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        fontSize: "0.8125rem",
+                        color: "#15803D",
+                        fontWeight: 600,
+                        textDecoration: "none",
                       }}
-                      onMouseEnter={e => (e.currentTarget.style.color = 'var(--gold)')}
-                      onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
                     >
-                      lightwavesupport@gmail.com
+                      <FaWhatsapp aria-hidden="true" />
+                      <span>WhatsApp</span>
                     </a>
                   </div>
                 </div>
               </div>
 
-              <Link
-                href="/contact"
-                onClick={() => setIsOpen(false)}
-                className="ed-btn ed-btn--gold"
-                style={{ width: '100%', justifyContent: 'center', marginTop: '2rem' }}
-              >
-                Start an Inquiry
-                <HiArrowRight style={{ width: 14, height: 14 }} />
-              </Link>
+              <div style={{ marginTop: "2rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                <Link
+                  href="/contact"
+                  onClick={() => setIsOpen(false)}
+                  className="ed-btn ed-btn--fill"
+                  style={{ width: "100%" }}
+                >
+                  <span>Discuss a Business Challenge</span>
+                  <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                </Link>
+                <Link
+                  href="/alisa-consulting"
+                  onClick={() => setIsOpen(false)}
+                  className="ed-btn"
+                  style={{ width: "100%" }}
+                >
+                  <span>Explore Alisa Consulting</span>
+                </Link>
+              </div>
             </motion.div>
           </>
         )}

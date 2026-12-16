@@ -1,33 +1,18 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: 'About Zeki Ubor | Human Architecture Strategist & Founder',
-  description: 'Learn about Zeki Ubor — Human Architecture Strategist, founder of The Becoming Institute and Mindvest Global Resources. His work helps founders, executives and visionaries redesign their identity, mindset, and impact architecture from the inside out.',
-  keywords: [
-    'About Zeki Ubor',
-    'Human Architecture Strategist',
-    'The Becoming Institute founder',
-    'Mindvest Global Resources',
-    'Leadership coach Lagos Nigeria',
-    'Identity architecture',
-    'Executive development Africa',
-    'Human potential',
-    'BUILD framework',
-    'Personal architecture',
-  ],
+  title: "About Zeki Ubor | Business Strategist & Organisational Transformation Consultant",
+  description:
+    "Professional background, consulting philosophy, strategic approach, and core areas of expertise of Zeki Ubor, Principal Strategist at Alisa Consulting.",
   openGraph: {
-    title: 'About Zeki Ubor | Human Architecture Strategist',
-    description: 'Zeki Ubor — not a coach, but an architect of the human condition. Discover the philosophy, frameworks, and mission behind The Becoming Institute.',
-    url: 'https://zekiubor.com/about',
-    images: [{ url: '/ZekiUbor.webp', width: 1080, height: 1080, alt: 'Zeki Ubor' }],
+    title: "About Zeki Ubor | Business Strategist & Organisational Transformation Consultant",
+    description:
+      "Learn about Zeki Ubor's professional background, consulting philosophy, and structured approach to enterprise transformation and organisational development.",
+    url: `${SITE_CONFIG.domain}/about`,
+    images: [{ url: "/user-about.jpg", width: 900, height: 1125, alt: "Zeki Ubor" }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About Zeki Ubor | Human Architecture Strategist',
-    description: 'Discover the philosophy and frameworks behind The Becoming Institute and Zeki Ubor\'s Human Architecture work.',
-    images: ['/ZekiUbor.webp'],
-  },
-  alternates: { canonical: 'https://zekiubor.com/about' },
+  alternates: { canonical: `${SITE_CONFIG.domain}/about` },
 };
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

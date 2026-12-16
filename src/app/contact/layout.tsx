@@ -1,32 +1,18 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: 'Contact & Inquiry | Work with Zeki Ubor',
-  description: 'Ready to redesign your internal architecture? Reach out to Zeki Ubor and The Becoming Institute for private executive diagnostics, leadership immersions, and organisational transformation partnerships. Lagos, Nigeria — serving globally.',
-  keywords: [
-    'Contact Zeki Ubor',
-    'Book executive coaching',
-    'Inquiry Human Architecture',
-    'The Becoming Institute contact',
-    'Leadership coaching inquiry Nigeria',
-    'Private executive diagnostic',
-    'Work with Zeki Ubor',
-    'Mindvest Global Resources contact',
-    'Executive transformation Lagos',
-  ],
+  title: "Contact | Request Strategic Advisory with Zeki Ubor & Alisa Consulting",
+  description:
+    "Submit a consultation enquiry to discuss enterprise strategy, organisational transformation, financial modelling, or capacity building with Zeki Ubor and Alisa Consulting.",
   openGraph: {
-    title: 'Contact Zeki Ubor | Private Inquiry',
-    description: 'Begin your architectural transformation. Inquire for a private executive diagnostic, leadership immersion, or institutional design partnership.',
-    url: 'https://zekiubor.com/contact',
-    images: [{ url: '/ZekiUbor.webp', width: 1080, height: 1080, alt: 'Zeki Ubor' }],
+    title: "Contact Zeki Ubor | Alisa Consulting Advisory Desk",
+    description:
+      "Request strategic advisory, connect on LinkedIn, or submit a consultation enquiry.",
+    url: `${SITE_CONFIG.domain}/contact`,
+    images: [{ url: "/ZekiUbor.webp", width: 1080, height: 1080, alt: "Contact Zeki Ubor" }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Contact Zeki Ubor',
-    description: 'Begin your architectural transformation — private diagnostic, leadership immersion, or institutional partnership.',
-    images: ['/ZekiUbor.webp'],
-  },
-  alternates: { canonical: 'https://zekiubor.com/contact' },
+  alternates: { canonical: `${SITE_CONFIG.domain}/contact` },
 };
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
