@@ -3,10 +3,18 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { HiArrowRight, HiCheckCircle, HiMail } from "react-icons/hi";
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import {
+  HeroEntrance,
+  Reveal,
+  StaggerGrid,
+  StaggerCard,
+  EASE_EDITORIAL,
+} from "@/components/Motion/MotionPrimitives";
 import { Toaster, toast } from "react-hot-toast";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -36,7 +44,7 @@ export default function ContactPage() {
     challengeNature: challengeOptions[0],
     supportType: supportOptions[0],
     projectDescription: "",
-    website: "", // honeypot field for spam protection
+    website: "",
   });
   const [formStartedAt] = useState(() => Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -147,18 +155,28 @@ export default function ContactPage() {
           <div className="ed-wrap">
             <div className="ed-grid-2" style={{ alignItems: "center" }}>
               <div>
-                <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
-                  Consultation &amp; Advisory Desk
-                </p>
-                <h1 id="contact-heading" className="ed-h1" style={{ marginBottom: "1rem" }}>
-                  Let&apos;s Discuss Your Next Move.
-                </h1>
-                <p className="ed-body" style={{ maxWidth: "48ch" }}>
-                  Submit a quick consultation brief for Zeki Ubor and Alisa Consulting, or reach
-                  out via email, LinkedIn, or WhatsApp.
-                </p>
+                <HeroEntrance delay={0.04}>
+                  <p className="ed-label" style={{ color: "var(--gold)", marginBottom: "0.75rem" }}>
+                    Consultation &amp; Advisory Desk
+                  </p>
+                </HeroEntrance>
+                <HeroEntrance delay={0.1}>
+                  <h1 id="contact-heading" className="ed-h1" style={{ marginBottom: "1rem" }}>
+                    Let&apos;s Discuss Your Next Move.
+                  </h1>
+                </HeroEntrance>
+                <HeroEntrance delay={0.16}>
+                  <p className="ed-body" style={{ maxWidth: "48ch" }}>
+                    Submit a quick consultation brief for Zeki Ubor and Alisa Consulting, or reach
+                    out via email, LinkedIn, or WhatsApp.
+                  </p>
+                </HeroEntrance>
               </div>
-              <div
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.14, ease: EASE_EDITORIAL }}
+                className="ed-photo-zoom"
                 style={{
                   position: "relative",
                   aspectRatio: "16 / 10",
@@ -175,7 +193,7 @@ export default function ContactPage() {
                   sizes="(max-width: 768px) 100vw, 540px"
                   style={{ objectFit: "cover", objectPosition: "center 20%" }}
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
@@ -184,10 +202,12 @@ export default function ContactPage() {
         <section aria-label="Consultation form and contact details" className="ed-section">
           <div className="ed-wrap">
             <div className="ed-grid-2" style={{ alignItems: "start" }}>
-              {/* Left: Consultation Enquiry Form */}
-              <div>
+              <Reveal>
                 {submitted ? (
-                  <div
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
                     role="status"
                     aria-live="polite"
                     className="ed-panel-accent"
@@ -217,7 +237,7 @@ export default function ContactPage() {
                         Explore Alisa Consulting
                       </Link>
                     </div>
-                  </div>
+                  </motion.div>
                 ) : (
                   <div
                     style={{
@@ -239,7 +259,6 @@ export default function ContactPage() {
                       noValidate
                       style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}
                     >
-                      {/* Honeypot field hidden from screen readers and visual users */}
                       <div
                         aria-hidden="true"
                         style={{
@@ -400,115 +419,122 @@ export default function ContactPage() {
                     </form>
                   </div>
                 )}
-              </div>
+              </Reveal>
 
-              {/* Right: Direct Professional Channels */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-                <div className="ed-card">
-                  <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
-                    Professional Email
-                  </span>
-                  <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
-                    Direct Advisory Correspondence
-                  </h2>
-                  <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
-                    For executive advisory mandates, board briefings, or institutional proposals:
-                  </p>
-                  <a
-                    href={`mailto:${SITE_CONFIG.email}`}
-                    className="ed-btn"
-                    style={{ width: "100%", justifyContent: "space-between" }}
-                  >
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
-                      <HiMail aria-hidden="true" style={{ width: 16, height: 16 }} />
-                      <span>{SITE_CONFIG.email}</span>
+              <StaggerGrid style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+                <StaggerCard>
+                  <div className="ed-card">
+                    <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
+                      Professional Email
                     </span>
-                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
-                  </a>
-                </div>
+                    <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
+                      Direct Advisory Correspondence
+                    </h2>
+                    <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
+                      For executive advisory mandates, board briefings, or institutional proposals:
+                    </p>
+                    <a
+                      href={`mailto:${SITE_CONFIG.email}`}
+                      className="ed-btn"
+                      style={{ width: "100%", justifyContent: "space-between" }}
+                    >
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                        <HiMail aria-hidden="true" style={{ width: 16, height: 16 }} />
+                        <span>{SITE_CONFIG.email}</span>
+                      </span>
+                      <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                    </a>
+                  </div>
+                </StaggerCard>
 
-                <div className="ed-card">
-                  <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
-                    Executive Network
-                  </span>
-                  <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
-                    Connect on LinkedIn
-                  </h2>
-                  <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
-                    Follow Zeki Ubor&apos;s ongoing commentary on enterprise strategy, governance,
-                    and organisational systems.
-                  </p>
-                  <a
-                    href={SITE_CONFIG.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ed-btn ed-btn--gold"
-                    style={{ width: "100%", justifyContent: "space-between" }}
-                  >
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
-                      <FaLinkedinIn aria-hidden="true" style={{ width: 15, height: 15 }} />
-                      <span>Connect on LinkedIn</span>
+                <StaggerCard>
+                  <div className="ed-card">
+                    <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
+                      Executive Network
                     </span>
-                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
-                  </a>
-                </div>
+                    <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
+                      Connect on LinkedIn
+                    </h2>
+                    <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
+                      Follow Zeki Ubor&apos;s ongoing commentary on enterprise strategy, governance,
+                      and organisational systems.
+                    </p>
+                    <a
+                      href={SITE_CONFIG.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ed-btn ed-btn--gold"
+                      style={{ width: "100%", justifyContent: "space-between" }}
+                    >
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                        <FaLinkedinIn aria-hidden="true" style={{ width: 15, height: 15 }} />
+                        <span>Connect on LinkedIn</span>
+                      </span>
+                      <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                    </a>
+                  </div>
+                </StaggerCard>
 
-                <div className="ed-card">
-                  <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
-                    Mobile-Friendly Direct Line
-                  </span>
-                  <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
-                    WhatsApp Advisory Desk
-                  </h2>
-                  <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
-                    Reach out directly on mobile to coordinate an introductory call or clarify
-                    consulting scope.
-                  </p>
-                  <a
-                    href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                      "Hello Zeki, I would like to discuss a business challenge and explore working with Alisa Consulting."
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ed-btn"
-                    style={{ width: "100%", justifyContent: "space-between" }}
-                  >
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
-                      <FaWhatsapp aria-hidden="true" style={{ width: 16, height: 16, color: "#15803D" }} />
-                      <span>WhatsApp ({SITE_CONFIG.phoneDisplay})</span>
+                <StaggerCard>
+                  <div className="ed-card">
+                    <span className="ed-label" style={{ color: "var(--gold)", display: "block", marginBottom: "0.5rem" }}>
+                      Mobile-Friendly Direct Line
                     </span>
-                    <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
-                  </a>
-                </div>
+                    <h2 className="ed-h3" style={{ marginBottom: "0.5rem" }}>
+                      WhatsApp Advisory Desk
+                    </h2>
+                    <p className="ed-body" style={{ fontSize: "0.9375rem", marginBottom: "1rem" }}>
+                      Reach out directly on mobile to coordinate an introductory call or clarify
+                      consulting scope.
+                    </p>
+                    <a
+                      href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                        "Hello Zeki, I would like to discuss a business challenge and explore working with Alisa Consulting."
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ed-btn"
+                      style={{ width: "100%", justifyContent: "space-between" }}
+                    >
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                        <FaWhatsapp aria-hidden="true" style={{ width: 16, height: 16, color: "#15803D" }} />
+                        <span>WhatsApp ({SITE_CONFIG.phoneDisplay})</span>
+                      </span>
+                      <HiArrowRight aria-hidden="true" style={{ width: 14, height: 14 }} />
+                    </a>
+                  </div>
+                </StaggerCard>
 
-                <div className="ed-surface-alt" style={{ padding: "1.5rem" }}>
-                  <div className="ed-grid-2" style={{ gap: "1.25rem" }}>
-                    <div>
-                      <span className="ed-label" style={{ display: "block", marginBottom: "0.25rem" }}>
-                        Operating Base
-                      </span>
-                      <span style={{ fontWeight: 600, fontSize: "0.95rem" }}>Lagos, Nigeria</span>
-                      <span style={{ display: "block", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
-                        Advisory across Africa &amp; international markets
-                      </span>
-                    </div>
-                    <div>
-                      <span className="ed-label" style={{ display: "block", marginBottom: "0.25rem" }}>
-                        Consulting Practice
-                      </span>
-                      <Link
-                        href="/alisa-consulting"
-                        style={{ fontWeight: 600, fontSize: "0.95rem", color: "var(--navy)", textDecoration: "underline" }}
-                      >
-                        Alisa Consulting
-                      </Link>
-                      <span style={{ display: "block", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
-                        Confidential client handling
-                      </span>
+                <StaggerCard hoverLift={false}>
+                  <div className="ed-surface-alt" style={{ padding: "1.5rem" }}>
+                    <div className="ed-grid-2" style={{ gap: "1.25rem" }}>
+                      <div>
+                        <span className="ed-label" style={{ display: "block", marginBottom: "0.25rem" }}>
+                          Operating Base
+                        </span>
+                        <span style={{ fontWeight: 600, fontSize: "0.95rem" }}>Lagos, Nigeria</span>
+                        <span style={{ display: "block", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
+                          Advisory across Africa &amp; international markets
+                        </span>
+                      </div>
+                      <div>
+                        <span className="ed-label" style={{ display: "block", marginBottom: "0.25rem" }}>
+                          Consulting Practice
+                        </span>
+                        <Link
+                          href="/alisa-consulting"
+                          style={{ fontWeight: 600, fontSize: "0.95rem", color: "var(--navy)", textDecoration: "underline" }}
+                        >
+                          Alisa Consulting
+                        </Link>
+                        <span style={{ display: "block", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
+                          Confidential client handling
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
+                </StaggerCard>
+              </StaggerGrid>
             </div>
           </div>
         </section>

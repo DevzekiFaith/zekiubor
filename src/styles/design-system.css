@@ -336,6 +336,14 @@ body {
   box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
 }
 
+.ed-photo-zoom img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-photo-zoom:hover img {
+  transform: scale(1.04);
+}
+
 .ed-surface-alt {
   background: var(--bg-alt);
   border: 1px solid var(--border);
